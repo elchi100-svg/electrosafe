@@ -63,7 +63,7 @@ button.chip.on{background:var(--ok);color:#fff;border-color:var(--ok)}
 <section><h2>תבנית הדוח</h2><div class="m" id="tm">הדוח בנוי על דוח המבדק הראשי, מובנה באפליקציה. אין צורך לבחור קובץ.</div><details><summary class="m">החלפת התבנית (למתקדמים)</summary><input id="tpl" type="file" accept=".docx"><button id="tr" class="s">חזור לתבנית המובנית</button></details></section>
 <section><h2>גיבוי</h2><div class="m">כל הדוחות והתמונות שבטלפון לקובץ אחד. מומלץ לגבות מדי פעם. הקובץ לא כולל קודים, מפתחות או הגדרות דרייב.</div><button id="bkx" class="s">גבה את כל הדוחות לקובץ</button><button id="bkr" class="s">שחזר מקובץ גיבוי</button><input id="bkf" type="file" accept=".json,application/json" hidden><div class="m" id="bkm"></div></section>
 <button id="lchg" class="s">שינוי קוד כניסה</button>
-<div class="m" style="text-align:center">ElectroSafe · גרסה 2.0.1</div>
+<div class="m" style="text-align:center">ElectroSafe · גרסה 2.0.2</div>
 </div>
 
 <div id="v_info" hidden><section><h2>פרטי המוסד</h2>
@@ -481,7 +481,7 @@ function approvals(d,it){
 }
 
 async function build(buf,intake,findings,JSZ){
-  const zip=await JSZ.loadAsync(buf);
+  const zip=await (typeof buf==='string'?JSZ.loadAsync(buf,{base64:true}):JSZ.loadAsync(buf));
   let d=await zip.file('word/document.xml').async('string');
   let rels=await zip.file('word/_rels/document.xml.rels').async('string');
   d=fillGeneral(d,intake);
@@ -622,7 +622,7 @@ $('#sh').onclick=async()=>{try{const f=new File([lastU8],lastName,{type:MIME});a
 $('#go').onclick=async()=>{const st=$('#st');st.textContent='';if(!cur||!cur.shots.length){st.textContent='אין תמונות בדוח.';return}if(!tpl||!okZip(tpl))tpl=master();
 if(!insp.name){st.textContent='חסרים פרטי הבודק. מלא אותם בלשונית דוחות ולחץ שמור.';return}
 cur.vals=vals();const none=cur.shots.filter(s=>!s.item).length;{const g=gaps();if((g.ns||g.nc)&&!goWarned){goWarned=true;st.textContent='יש '+[g.ns?g.ns+' תמונות בלי סעיף':'',g.nc?g.nc+' בלי כיתוב':''].filter(Boolean).join(' ו')+'. לחץ שוב כדי ליצור את הדוח בכל זאת.';return}}goWarned=false;st.textContent='יוצר קובץ...';
-try{try{lastU8=await build(tpl,intake(),groups(cur.shots),JSZip)}catch(e0){if(/zip|central directory/i.test(String(e0&&e0.message||e0))){try{await kv('del','customTpl')}catch(x){}tpl=master();try{lastU8=await build(tpl,intake(),groups(cur.shots),JSZip)}catch(e1){const u=new Uint8Array(tpl);throw new Error((e1.message||e1)+' [תבנית מובנית: '+u.length+' בתים, ראשית '+u[0]+','+u[1]+', MASTER '+MASTER.length+']')}}else throw e0}lastName=fname();cur.exported={name:lastName,ts:Date.now()};save();
+try{try{lastU8=await build(tpl,intake(),groups(cur.shots),JSZip)}catch(e0){if(/zip|central directory/i.test(String(e0&&e0.message||e0))){try{await kv('del','customTpl')}catch(x){}tpl=master();try{lastU8=await build(tpl,intake(),groups(cur.shots),JSZip)}catch(e1){try{lastU8=await build(MASTER,intake(),groups(cur.shots),JSZip)}catch(e2){const u=new Uint8Array(tpl);throw new Error((e2.message||e2)+' [JSZip '+(typeof JSZip)+' '+(JSZip&&JSZip.version)+', '+Object.prototype.toString.call(tpl)+' '+u.length+' בתים, ראשית '+u[0]+','+u[1]+', UA '+navigator.userAgent.slice(0,60)+']')}}}else throw e0}lastName=fname();cur.exported={name:lastName,ts:Date.now()};save();
 $('#on').textContent='הדוח נוצר: '+lastName;$('#out').hidden=false;$('#sh').hidden=!(navigator.canShare&&navigator.canShare({files:[new File([lastU8],lastName,{type:MIME})]}));
 st.textContent=none?`שים לב: ${none} תמונות בלי סעיף, השורות שלהן ריקות בעמודות הסעיף.`:'';showLast();dl();enqueue(lastName,lastU8).then(q=>{const up=$('#up');if(!q){up.textContent='לא הועלה לדרייב: אין חיבור מוגדר (לשונית דוחות, חיבור לדרייב).';up.className='m';return}up.textContent='מעלה לדרייב...';flush().then(async n=>{up.textContent=n===0?'הדוח הועלה לדרייב.':'לא הועלה לדרייב: '+(conn.msg||'אין קליטה')+' הדוח ממתין ויישלח אוטומטית.';if(n===0){const m=await markDone();if(m)up.textContent+=' '+m}})})}catch(e){st.textContent='שגיאה: '+(e.message||e)}};
 $('#bk_s').onclick=async()=>{insp={name:$('#bk_n').value.trim(),id:$('#bk_i').value.trim()};try{await kv('set','insp',insp);$('#bk_m').textContent='נשמר בטלפון.'}catch(e){$('#bk_m').textContent='השמירה נכשלה.'}};
