@@ -57,14 +57,13 @@ button.chip.on{background:var(--ok);color:#fff;border-color:var(--ok)}
 <div id="v_reports">
 <section><button id="nw" style="margin-top:0">+ דוח חדש</button><div class="m" id="nm"></div><div id="rl"></div></section>
 <section><h2>פרטי הבודק</h2><div class="m">נרשמים בכל דוח. נשמרים רק בטלפון הזה.</div><label>שם הבודק</label><input id="bk_n" autocomplete="off"><label>מספר מזהה (כפי שמופיע בדוח)</label><input id="bk_i" inputmode="numeric" dir="ltr" autocomplete="off"><button id="bk_s" class="s">שמור פרטי בודק</button><div class="m" id="bk_m"></div></section>
-<section><h2>חיבור לדרייב</h2><div class="m" id="ds">לא מחובר. הדבק את כתובת הסקריפט.</div>
-<label>כתובת הסקריפט (Web app URL)</label><input id="gu" placeholder="https://script.google.com/macros/s/.../exec" dir="ltr">
-<label>מפתח</label><input id="gk" dir="ltr">
-<button id="gs" class="s">שמור ורענן רשימת מוסדות</button><button id="gq" class="s">שלח עכשיו דוחות שממתינים</button><div class="m" id="gm"></div></section>
+<section><h2>חיבור לדרייב</h2><div class="m" id="ds">לא מחובר. התחבר בכניסה לאפליקציה.</div>
+<div hidden><input id="gu"><input id="gk"></div>
+<button id="gs" class="s">רענן רשימת מוסדות</button><button id="gq" class="s">שלח עכשיו דוחות שממתינים</button><div class="m" id="gm"></div></section>
 <section><h2>תבנית הדוח</h2><div class="m" id="tm">הדוח בנוי על דוח המבדק הראשי, מובנה באפליקציה. אין צורך לבחור קובץ.</div><details><summary class="m">החלפת התבנית (למתקדמים)</summary><input id="tpl" type="file" accept=".docx"><button id="tr" class="s">חזור לתבנית המובנית</button></details></section>
 <section><h2>גיבוי</h2><div class="m">כל הדוחות והתמונות שבטלפון לקובץ אחד. מומלץ לגבות מדי פעם. הקובץ לא כולל קודים, מפתחות או הגדרות דרייב.</div><button id="bkx" class="s">גבה את כל הדוחות לקובץ</button><button id="bkr" class="s">שחזר מקובץ גיבוי</button><input id="bkf" type="file" accept=".json,application/json" hidden><div class="m" id="bkm"></div></section>
 <button id="lchg" class="s">שינוי קוד כניסה</button>
-<div class="m" style="text-align:center">ElectroSafe · גרסה 1.6</div>
+<div class="m" style="text-align:center">ElectroSafe · גרסה 2.0</div>
 </div>
 
 <div id="v_info" hidden><section><h2>פרטי המוסד</h2>
@@ -645,7 +644,7 @@ function jsonp(u){return new Promise((ok,no)=>{const n='cb'+Date.now()+Math.floo
 async function call(post,gq){gq=gq||'';let t,det='';try{if(post){try{const r=await fetch(cfg.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:cfg.key,...post})});t=await r.text()}catch(e1){det=String(e1&&e1.message||e1);if(post.action!=='upload')throw e1;await fetch(cfg.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:cfg.key,...post})});await new Promise(r=>setTimeout(r,2500));t=await jsonp(cfg.url+'?key='+encodeURIComponent(cfg.key)+'&action=has&name='+encodeURIComponent(post.name));const h=JSON.parse(t);if(!h.has)throw new Error('not saved');t=JSON.stringify({ok:true})}}else{try{const r=await fetch(cfg.url+'?key='+encodeURIComponent(cfg.key)+gq);t=await r.text()}catch(e2){det=String(e2&&e2.message||e2);t=await jsonp(cfg.url+'?key='+encodeURIComponent(cfg.key)+gq)}}}catch(e){throw new Error(navigator.onLine?'אין תקשורת עם הסקריפט. ודא שהכתובת נכונה ושהפריסה מוגדרת "כל אחד". [פרט טכני: '+(det||String(e&&e.message||e))+']':'אין קליטה בטלפון.')}
 if(/^\s*</.test(t))throw new Error('גוגל מבקשת התחברות. בפריסה צריך להגדיר "מי יכול לגשת: כל אחד".');
 let j;try{j=JSON.parse(t)}catch(e){throw new Error('תשובה לא צפויה מהסקריפט.')}
-if(j.error==='bad key')throw new Error('המפתח שגוי. הוא חייב להיות זהה למפתח בסקריפט (KEY).');
+if(j.error==='bad key')throw new Error('הגישה לא מאושרת (המשתמש נחסם, ממתין לאישור או שהקוד שונה). התחבר מחדש.');
 if(j.error||j.ok===false)throw new Error(String(j.error||'שגיאה בסקריפט'));return j}
 async function qCount(){return((await kv('get','queue'))||[]).length}
 async function dstat(){const n=await qCount();const el=$('#ds');if(!cfg.url){el.textContent='לא מחובר. הדבק את כתובת הסקריפט.';return}
@@ -656,7 +655,7 @@ try{const j=await call();inst={headers:j.headers,rows:j.rows,ts:Date.now()};awai
 async function flush(){if(!cfg.url||!navigator.onLine)return -1;let q=(await kv('get','queue'))||[];if(!q.length)return 0;const left=[];let err='';for(const it of q){try{await call({action:'upload',name:it.name,data:it.data});if(cur&&cur.exported&&cur.exported.name===it.name){cur.exported.uploaded=Date.now();save()}}catch(e){err=e.message||String(e);left.push(it)}}await kv('set','queue',left);if(err){conn={ok:false,msg:err};}else conn={ok:true,msg:''};showLast();dstat();return left.length}
 const b64=u8=>{let s='';for(let i=0;i<u8.length;i+=32768)s+=String.fromCharCode.apply(null,u8.subarray(i,i+32768));return btoa(s)};
 async function enqueue(name,u8){if(!cfg.url)return false;const q=(await kv('get','queue'))||[];const i=q.findIndex(x=>x.name===name);const it={name,data:b64(u8)};if(i>=0)q[i]=it;else q.push(it);await kv('set','queue',q);dstat();return true}
-$('#gs').onclick=async()=>{cfg={url:cleanUrl($('#gu').value),key:$('#gk').value.trim()};$('#gu').value=cfg.url;await kv('set','cfg',cfg);$('#gm').textContent='בודק חיבור...';const ok=await loadInst();$('#gm').textContent=ok?$('#gm').textContent:'החיבור נכשל. ראה הסבר למעלה.';if(ok)flush()};
+$('#gs').onclick=async()=>{$('#gm').textContent='בודק חיבור...';const ok=await loadInst();$('#gm').textContent=ok?$('#gm').textContent:'החיבור נכשל. ראה הסבר למעלה.';if(ok)flush()};
 $('#gq').onclick=async()=>{$('#gm').textContent='שולח...';const n=await flush();$('#gm').textContent=n===-1?'אין כתובת סקריפט או אין קליטה.':n?n+' עדיין ממתינים. '+conn.msg:'הכל הועלה.'};
 window.addEventListener('online',()=>flush());
 $('#ip').onchange=()=>{const v=$('#ip').value;const i=[...$('#il').options].findIndex(o=>o.value===v);if(i<0)return;const rows=inst.rows.filter(r=>{const o=rowObj(r);return o.name||o.symbol});const o=rowObj(rows[i]);const keep=vals();const nv={...keep};ALL.forEach(([k])=>{nv[k]=''});A.forEach(([k])=>{});Object.keys(o).forEach(k=>{if(k==='safetyFile'||k==='firstAid'){if(['קיים','חסר'].includes(o[k]))nv[k]=o[k]}else nv[k]=o[k]});['students','classes'].forEach(k=>{nv['c_'+k]=true});if(nv.email)nv.c_email=nv.c_email!==false;setVals(nv);save();$('#im').textContent='הפרטים מולאו מהגיליון. אפשר לתקן.';$('#ip').value=''};
@@ -697,17 +696,17 @@ const $=i=>document.getElementById(i),L=$('lock'),T=$('lt'),M=$('lm'),U=$('l0'),
 const hex=u=>[...new Uint8Array(u)].map(x=>x.toString(16).padStart(2,'0')).join('');
 const unhex=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
 async function hp(p,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);return hex(await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},k,256))}
-const URLRE=/^https:\/\/script\.google\.com\/(macros\/s\/[\w-]+|a\/macros\/[^\/]+\/s\/[\w-]+)\/exec$/;
+const API='https://script.google.com/macros/s/AKfycbx5USLH4W5cNN34HebAMf2knuJAGT4uss_qmxEO9d6swMNCa6wKKhwQQysvy3JwmYoJ/exec'; /* כתובת ציבורית של השירות. הגישה מוגנת באישור משתמש, לא בסוד */
 const E=encodeURIComponent,qs=o=>Object.keys(o).map(k=>'&'+k+'='+E(o[k])).join('');
 const wait=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms))]);
 let rec=null,cf=null,mode='',hiddenAt=0,busy=false,oldH='';
 const cfgOk=()=>!!(cf&&cf.url&&cf.key);
-async function api(o){cfg={url:cf.url,key:cf.key};return await call(null,qs(o))}
+async function api(o){const keep=cfg;cfg={url:API,key:''};try{return await call(null,qs(o))}finally{cfg=keep}}
 const TT={login:'כניסה למשתמש',reg:'הרשמת משתמש חדש',rst:'איפוס קוד',enter:'ElectroSafe',chg:'שינוי קוד',new:'קוד חדש'};
 const BT={login:'כניסה',reg:'הרשמה',rst:'קבע קוד חדש',enter:'כניסה',chg:'המשך',new:'שמור קוד'};
-const MM={login:'הקלד את שם המשתמש והקוד שבחרת בהרשמה. נדרשת קליטה.',reg:'בחר שם משתמש וקוד של 4 עד 8 ספרות. נדרשת קליטה.',rst:'אחרי שהמנהל אישר איפוס, בחר כאן קוד חדש. נדרשת קליטה.',chg:'הקלד את הקוד הנוכחי.',new:'בחר קוד חדש של 4 עד 8 ספרות. נדרשת קליטה.'};
+const MM={login:'הקלד את שם המשתמש והקוד שבחרת בהרשמה. נדרשת קליטה.',reg:'בחר שם משתמש וקוד של 4 עד 8 ספרות. נדרשת קליטה. ההרשמה מאושרת על ידי המנהל.',rst:'אחרי שהמנהל אישר איפוס, בחר כאן קוד חדש. נדרשת קליטה.',chg:'הקלד את הקוד הנוכחי.',new:'בחר קוד חדש של 4 עד 8 ספרות. נדרשת קליטה.'};
 function view(m,msg,name){mode=m;L.hidden=false;const nw=m==='login'||m==='reg'||m==='rst';
- U.hidden=K.hidden=!nw;if(nw&&cf){if(cf.url)U.value=cf.url;if(cf.key)K.value=cf.key}N.hidden=!nw;A.hidden=false;B.hidden=!(m==='reg'||m==='rst'||m==='new');G.hidden=false;
+ U.hidden=K.hidden=true;N.hidden=!nw;A.hidden=false;B.hidden=!(m==='reg'||m==='rst'||m==='new');G.hidden=false;
  C.hidden=!(m==='chg'||m==='new'||(m==='rst'&&!!rec));S.hidden=!(nw||m==='enter');
  $('s1').hidden=$('s2').hidden=m==='enter';['s1','s2','s3'].forEach((x,i)=>$(x).classList.toggle('on',['login','reg','rst'][i]===m));
  A.value=B.value='';if(name!==undefined)N.value=name;
@@ -715,22 +714,21 @@ function view(m,msg,name){mode=m;L.hidden=false;const nw=m==='login'||m==='reg'|
  M.textContent=msg||(m==='enter'?'שלום '+rec.name+'. הקלד את הקוד.':MM[m]);setTimeout(()=>(nw?(N.value?A:N):A).focus(),50)}
 function open_(){L.hidden=true;A.value=B.value='';mode=''}
 const okCode=v=>/^\d{4,8}$/.test(v);
-async function persist(){await kv('set','pin',rec);await kv('set','pinf',{n:0,until:0});if(cf)await kv('set','cfg',cf)}
+async function persist(){await kv('set','pin',rec);await kv('set','pinf',{n:0,until:0});if(cf){await kv('set','cfg',cf);cfg=cf;try{loadInst().then(flush)}catch(e){}}}
 async function status(){ // בדיקת מצב מול הגיליון. מחזיר ok / off / changed / blocked / gone
- const st=()=>rec.st==='ok'?'ok':'off';if(!navigator.onLine||!cfgOk())return st();
+ const st=()=>rec.st==='ok'?'ok':'off';if(!navigator.onLine)return st();
  let r;try{r=await wait(api({action:'ucheck',name:rec.name,h:rec.h}),8000)}catch(e){return st()}
- if(r.status==='לא קיים')return 'gone';if(r.status==='חסום')return 'blocked';
+ if(r.status==='לא קיים')return 'gone';if(r.status!=='פעיל'&&r.status!=='איפוס')return 'blocked';
  if(!r.same)return 'changed';rec.st='ok';await kv('set','pin',rec);return 'ok'}
 async function throttle(){const f=(await kv('get','pinf'))||{n:0,until:0};if(f.until>Date.now()){M.textContent='יותר מדי ניסיונות. נסה שוב בעוד '+Math.ceil((f.until-Date.now())/1000)+' שניות.';return null}return f}
 async function submit(){if(busy)return;busy=true;G.disabled=true;const v=A.value.trim();try{
  if(mode==='login'||mode==='reg'||mode==='rst'){
-  {const u=U.value.trim().replace(/[?#].*$/,''),k=K.value.trim();if(!URLRE.test(u)){M.textContent='כתובת הסקריפט לא תקינה. בקש אותה מהמנהל.';return}if(!k){M.textContent='חסר מפתח. בקש אותו מהמנהל.';return}cf={url:u,key:k}}
-  const name=N.value.trim();if(name.length<2||name.length>30){M.textContent='שם משתמש: 2 עד 30 תווים.';return}
+    const name=N.value.trim();if(name.length<2||name.length>30||name.includes(':')){M.textContent='שם משתמש: 2 עד 30 תווים, בלי נקודתיים.';return}
   if(!okCode(v)){M.textContent='הקוד חייב להיות 4 עד 8 ספרות.';return}
   if(mode!=='login'&&v!==B.value.trim()){M.textContent='שני הקודים אינם זהים.';return}
   M.textContent='מתחבר...';let s;
-  if(mode==='login'){const r=await api({action:'usalt',name});if(!r.exists){M.textContent='המשתמש לא נמצא. בחר "הרשמה".';return}s=r.salt;const h=await hp(v,unhex(s));await api({action:'ulogin',name,h});rec={name,s,h,st:'ok'}}
-  else{s=hex(crypto.getRandomValues(new Uint8Array(16)));const h=await hp(v,unhex(s));await api({action:mode==='reg'?'ureg':'ureset',name,s,h});rec={name,s,h,st:'ok'}}
+  if(mode==='login'){const r=await api({action:'usalt',name});if(!r.exists){M.textContent='המשתמש לא נמצא. בחר "הרשמה".';return}s=r.salt;const h=await hp(v,unhex(s));const r2=await api({action:'ulogin',name,h});rec={name,s,h,st:'ok'};cf={url:API,key:r2.token}}
+  else{s=hex(crypto.getRandomValues(new Uint8Array(16)));const h=await hp(v,unhex(s));const r3=await api({action:mode==='reg'?'ureg':'ureset',name,s,h});if(r3.pending){view('login','ההרשמה נשלחה. אחרי שהמנהל יאשר אותך, היכנס עם אותו שם וקוד.',name);return}rec={name,s,h,st:'ok'};cf={url:API,key:r3.token}}
   await persist();open_();return}
  const f=await throttle();if(!f)return;
  const good=async()=>(await hp(v,unhex(rec.s)))===rec.h;
@@ -742,13 +740,13 @@ async function submit(){if(busy)return;busy=true;G.disabled=true;const v=A.value
   if(r==='ok')open_();
   else if(r==='off')M.textContent='נדרשת קליטה כדי לאמת את הגישה. נסה שוב כשיש קליטה.';
   else if(r==='changed'){rec=null;await kv('delete','pin');view('login','הקוד שלך שונה (איפוס). היכנס עם הקוד החדש.')}
-  else{rec.st='blocked';await kv('set','pin',rec);M.textContent=r==='gone'?'המשתמש הוסר. פנה למנהל.':'הגישה נחסמה. פנה למנהל.'}
+  else{rec.st='blocked';await kv('set','pin',rec);M.textContent=r==='gone'?'המשתמש הוסר. פנה למנהל.':'הגישה נחסמה או ממתינה לאישור. פנה למנהל.'}
   return}
  if(mode==='new'){
   if(!okCode(v)){M.textContent='הקוד חייב להיות 4 עד 8 ספרות.';return}
   if(v!==B.value.trim()){M.textContent='שני הקודים אינם זהים.';return}
   const s2=hex(crypto.getRandomValues(new Uint8Array(16))),h2=await hp(v,unhex(s2));
-  M.textContent='שומר...';await api({action:'uset',name:rec.name,h:oldH,s2,h2});rec.s=s2;rec.h=h2;rec.st='ok';await persist();open_()}
+  M.textContent='שומר...';const r4=await api({action:'uset',name:rec.name,h:oldH,s2,h2});rec.s=s2;rec.h=h2;rec.st='ok';cf={url:API,key:r4.token};await persist();open_()}
 }catch(e){M.textContent=(e&&e.message==='timeout')?'אין תקשורת עם הסקריפט.':'שגיאה: '+(e&&e.message||e)}finally{busy=false;G.disabled=false}}
 G.onclick=submit;[A,B,N].forEach(x=>x.addEventListener('keydown',e=>{if(e.key==='Enter')submit()}));
 C.onclick=()=>{if(mode==='rst'&&rec)view('enter');else open_()};
