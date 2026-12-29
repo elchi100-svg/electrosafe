@@ -64,7 +64,7 @@ button.chip.on{background:var(--ok);color:#fff;border-color:var(--ok)}
 <section><h2>תבנית הדוח</h2><div class="m" id="tm">הדוח בנוי על דוח המבדק הראשי, מובנה באפליקציה. אין צורך לבחור קובץ.</div><details><summary class="m">החלפת התבנית (למתקדמים)</summary><input id="tpl" type="file" accept=".docx"><button id="tr" class="s">חזור לתבנית המובנית</button></details></section>
 <section><h2>גיבוי</h2><div class="m">כל הדוחות והתמונות שבטלפון לקובץ אחד. מומלץ לגבות מדי פעם. הקובץ לא כולל קודים, מפתחות או הגדרות דרייב.</div><button id="bkx" class="s">גבה את כל הדוחות לקובץ</button><button id="bkr" class="s">שחזר מקובץ גיבוי</button><input id="bkf" type="file" accept=".json,application/json" hidden><div class="m" id="bkm"></div></section>
 <button id="lchg" class="s">שינוי קוד כניסה</button>
-<div class="m" style="text-align:center">ElectroSafe · גרסה 1.5</div>
+<div class="m" style="text-align:center">ElectroSafe · גרסה 1.6</div>
 </div>
 
 <div id="v_info" hidden><section><h2>פרטי המוסד</h2>
@@ -627,10 +627,12 @@ $('#on').textContent='הדוח נוצר: '+lastName;$('#out').hidden=false;$('#s
 st.textContent=none?`שים לב: ${none} תמונות בלי סעיף, השורות שלהן ריקות בעמודות הסעיף.`:'';showLast();dl();enqueue(lastName,lastU8).then(q=>{const up=$('#up');if(!q){up.textContent='לא הועלה לדרייב: אין חיבור מוגדר (לשונית דוחות, חיבור לדרייב).';up.className='m';return}up.textContent='מעלה לדרייב...';flush().then(async n=>{up.textContent=n===0?'הדוח הועלה לדרייב.':'לא הועלה לדרייב: '+(conn.msg||'אין קליטה')+' הדוח ממתין ויישלח אוטומטית.';if(n===0){const m=await markDone();if(m)up.textContent+=' '+m}})})}catch(e){st.textContent='שגיאה: '+(e.message||e)}};
 $('#bk_s').onclick=async()=>{insp={name:$('#bk_n').value.trim(),id:$('#bk_i').value.trim()};try{await kv('set','insp',insp);$('#bk_m').textContent='נשמר בטלפון.'}catch(e){$('#bk_m').textContent='השמירה נכשלה.'}};
 /* ---------- drive ---------- */
-async function markDone(){try{const sy=(cur.vals.symbol||'').trim();if(!sy||!cfg.url)return '';if(!conn.ok&&!(await loadInst()))return '';if(map.symbol===undefined||(map.done===undefined&&map.auditDate===undefined))return '';
- if(!inst.rows.some(r=>String(r[map.symbol]).trim()===sy))return '';
- const row={};row[inst.headers[map.symbol]]=sy;if(map.done!==undefined)row[inst.headers[map.done]]='כן';if(map.auditDate!==undefined)row[inst.headers[map.auditDate]]=fmt(cur.vals.date,'/');
- await call({action:'inst',row,match:inst.headers[map.symbol]});loadInst();return 'בגיליון המוסדות סומן: בוצע מבדק.'}catch(e){return 'סימון בגיליון המוסדות נכשל.'}}
+async function markDone(){try{const v=cur.vals;if(!cfg.url)return '';if(!(await loadInst()))return '';
+ const sy=(v.symbol||'').trim(),nm=(v.name||'').trim(),has=(k,x)=>x&&map[k]!==undefined&&inst.rows.some(r=>String(r[map[k]]).trim()===x),key=has('symbol',sy)?'symbol':has('name',nm)?'name':sy&&map.symbol!==undefined?'symbol':nm&&map.name!==undefined?'name':'';if(!key)return '';
+ const row={};Object.keys(map).forEach(k=>{if(v[k]!==undefined&&v[k]!==''&&typeof v[k]!=='boolean')row[inst.headers[map[k]]]=v[k]});
+ if(map.done!==undefined)row[inst.headers[map.done]]='כן';if(map.auditDate!==undefined)row[inst.headers[map.auditDate]]=fmt(v.date,'/');
+ const j=await call({action:'inst',row,match:inst.headers[map[key]]});loadInst();
+ return j.updated?'בגיליון המוסדות עודכן: בוצע מבדק.':'המוסד נוסף לגיליון המוסדות עם כל הפרטים.'}catch(e){return 'סימון בגיליון המוסדות נכשל.'}}
 const RULES=[[/בוצע מבדק/,'done'],[/תאריך.*מבדק|מבדק.*תאריך/,'auditDate'],[/סמל|קוד/,'symbol'],[/איש קשר/,'contact'],[/תיק.*בטיחות|בטיחות.*תיק/,'safetyFile'],[/עזרה ראשונה/,'firstAid'],[/תלמיד/,'students'],[/כיתות|כיתה/,'classes'],[/מייל|דוא/,'email'],[/טלפון|נייד|^טל/,'phone'],[/מפקח/,'supervisor'],[/משתתפ.*(רשות|בעלות)/,'partAuth'],[/משתתפ/,'partInst'],[/מנהל|גננת/,'manager'],[/הקמה/,'year'],[/בעלות/,'owner'],[/כתובת|רחוב/,'address'],[/ישוב|יישוב|עיר/,'city'],[/שם/,'name']];
 const nrm=s=>String(s||'').replace(/["'׳״.,:()\-_]/g,' ').replace(/\s+/g,' ').trim();
 let cfg={url:'',key:''},inst={headers:[],rows:[],ts:0},map={},conn={ok:false,msg:''};
