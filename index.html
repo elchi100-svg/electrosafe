@@ -60,10 +60,11 @@ button.chip.on{background:var(--ok);color:#fff;border-color:var(--ok)}
 <section><h2>חיבור לדרייב</h2><div class="m" id="ds">לא מחובר. התחבר בכניסה לאפליקציה.</div>
 <div hidden><input id="gu"><input id="gk"></div>
 <button id="gs" class="s">רענן רשימת מוסדות</button><button id="gq" class="s">שלח עכשיו דוחות שממתינים</button><div class="m" id="gm"></div></section>
+<section><h2>אבחון</h2><div class="m">בדיקה אחת שמראה גרסה, חיבור, משתמש ומצב ההעלאה. אפשר להעתיק ולשלוח. לא כולל קודים או אסימונים.</div><button id="dg" class="s">בדוק עכשיו</button><button id="du" class="s">בדוק עדכון גרסה</button><div class="m" id="dm"></div><pre class="m" id="do" dir="rtl" style="white-space:pre-wrap;user-select:text;text-align:right"></pre><button id="dc" class="s" hidden>העתק את האבחון</button></section>
 <section><h2>תבנית הדוח</h2><div class="m" id="tm">הדוח בנוי על דוח המבדק הראשי, מובנה באפליקציה. אין צורך לבחור קובץ.</div><details><summary class="m">החלפת התבנית (למתקדמים)</summary><input id="tpl" type="file" accept=".docx"><button id="tr" class="s">חזור לתבנית המובנית</button></details></section>
 <section><h2>גיבוי</h2><div class="m">כל הדוחות והתמונות שבטלפון לקובץ אחד. מומלץ לגבות מדי פעם. הקובץ לא כולל קודים, מפתחות או הגדרות דרייב.</div><button id="bkx" class="s">גבה את כל הדוחות לקובץ</button><button id="bkr" class="s">שחזר מקובץ גיבוי</button><input id="bkf" type="file" accept=".json,application/json" hidden><div class="m" id="bkm"></div></section>
 <button id="lchg" class="s">שינוי קוד כניסה</button>
-<div class="m" style="text-align:center">ElectroSafe · גרסה 2.0.2</div>
+<div class="m" style="text-align:center">ElectroSafe · גרסה 2.3.0</div>
 </div>
 
 <div id="v_info" hidden><section><h2>פרטי המוסד</h2>
@@ -613,6 +614,7 @@ function gaps(){const sh=cur?cur.shots:[];return{n:sh.length,c:[0,1,2].map(q=>sh
 function renderSummary(){goWarned=false;const m=$('#sm');m.textContent='';if(!cur||!cur.shots.length)return;const g=gaps();m.append(`סה"כ ${g.n} ממצאים · קדימות 0: ${g.c[0]} · קדימות 1: ${g.c[1]} · קדימות 2: ${g.c[2]}`);if(g.ns||g.nc){const w=el('div','',[g.ns?g.ns+' ללא סעיף':'',g.nc?g.nc+' ללא כיתוב':''].filter(Boolean).join(' · '));w.style.color='#c0392b';w.style.fontWeight='600';m.appendChild(w)}}
 /* ---------- build ---------- */
 function groups(shots){const m=new Map();shots.forEach(s=>{const key=s.item?s.pri+'|'+s.item[0]:'x'+s.id;if(!m.has(key))m.set(key,{pri:s.pri,item:s.item||['','',''],ss:[]});m.get(key).ss.push(s)});return[...m.values()].map(g=>({pri:g.pri,item:g.item,photos:g.ss.map(s=>({bytes:s.photo.bytes,w:s.photo.w,h:s.photo.h,text:(s.manual?s.text:compose(s)||capOf(s)).trim()}))}))}
+const repRow=()=>{const v=cur.vals,g=gaps();const o={'תאריך':fmt(v.date,'/'),'מספר דוח':cur.num,'שם הבודק':[insp.name,insp.id].filter(Boolean).join(' '),'שם מוסד':v.name||'','סמל מוסד':v.symbol||'','ישוב':v.city||'','הבעלות':v.owner||'','כתובת':v.address||'','שנת הקמה':v.year||'','טלפון':v.phone||'','מנהל/ת':v.manager||'','מפקח/ת':v.supervisor||'','משתתפים מטעם המוסד':v.partInst||'','משתתפים מטעם הרשות':v.partAuth||'','מס תלמידות':v.students||'','מס כיתות':v.classes||'','אימייל':v.email||'','איש קשר':v.contact||'','תיק בטיחות':v.safetyFile||'','תיק עזרה ראשונה':v.firstAid||'','אישור חשמל':v.electric||'','אישור כיבוי':v.fire||'','ממצאים קדימות 1':g.c[0],'ממצאים קדימות 2':g.c[1],'ממצאים קדימות 3':g.c[2],'סה"כ ממצאים':g.n};return o};
 const fname=()=>{const v=cur.vals,n=(v.name||'מוסד').replace(/[^\p{L}\p{N} ._-]/gu,'').trim()||'מוסד';return `${n} - ${fmt(v.date,'.')} - דוח ${cur.num}.docx`};
 function showLast(){$('#lx').textContent=cur&&cur.exported?`נוצר לאחרונה: ${cur.exported.name} (${new Date(cur.exported.ts).toLocaleString('he-IL')})`:''}
 const MIME='application/vnd.openxmlformats-officedocument.wordprocessingml.document';
@@ -624,7 +626,7 @@ if(!insp.name){st.textContent='חסרים פרטי הבודק. מלא אותם �
 cur.vals=vals();const none=cur.shots.filter(s=>!s.item).length;{const g=gaps();if((g.ns||g.nc)&&!goWarned){goWarned=true;st.textContent='יש '+[g.ns?g.ns+' תמונות בלי סעיף':'',g.nc?g.nc+' בלי כיתוב':''].filter(Boolean).join(' ו')+'. לחץ שוב כדי ליצור את הדוח בכל זאת.';return}}goWarned=false;st.textContent='יוצר קובץ...';
 try{try{lastU8=await build(tpl,intake(),groups(cur.shots),JSZip)}catch(e0){if(/zip|central directory/i.test(String(e0&&e0.message||e0))){try{await kv('del','customTpl')}catch(x){}tpl=master();try{lastU8=await build(tpl,intake(),groups(cur.shots),JSZip)}catch(e1){try{lastU8=await build(MASTER,intake(),groups(cur.shots),JSZip)}catch(e2){const u=new Uint8Array(tpl);throw new Error((e2.message||e2)+' [JSZip '+(typeof JSZip)+' '+(JSZip&&JSZip.version)+', '+Object.prototype.toString.call(tpl)+' '+u.length+' בתים, ראשית '+u[0]+','+u[1]+', UA '+navigator.userAgent.slice(0,60)+']')}}}else throw e0}lastName=fname();cur.exported={name:lastName,ts:Date.now()};save();
 $('#on').textContent='הדוח נוצר: '+lastName;$('#out').hidden=false;$('#sh').hidden=!(navigator.canShare&&navigator.canShare({files:[new File([lastU8],lastName,{type:MIME})]}));
-st.textContent=none?`שים לב: ${none} תמונות בלי סעיף, השורות שלהן ריקות בעמודות הסעיף.`:'';showLast();dl();enqueue(lastName,lastU8).then(q=>{const up=$('#up');if(!q){up.textContent='לא הועלה לדרייב: אין חיבור מוגדר (לשונית דוחות, חיבור לדרייב).';up.className='m';return}up.textContent='מעלה לדרייב...';flush().then(async n=>{up.textContent=n===0?'הדוח הועלה לדרייב.':'לא הועלה לדרייב: '+(conn.msg||'אין קליטה')+' הדוח ממתין ויישלח אוטומטית.';if(n===0){const m=await markDone();if(m)up.textContent+=' '+m}})})}catch(e){st.textContent='שגיאה: '+(e.message||e)}};
+st.textContent=none?`שים לב: ${none} תמונות בלי סעיף, השורות שלהן ריקות בעמודות הסעיף.`:'';showLast();dl();window.__rl=0;window.__rle='';enqueue(lastName,lastU8,repRow()).then(q=>{const up=$('#up');if(!q){up.textContent='לא הועלה לדרייב: אין חיבור מוגדר (לשונית דוחות, חיבור לדרייב).';up.className='m';return}up.textContent='מעלה לדרייב...';flush().then(async n=>{up.textContent=n===0?'הדוח הועלה לדרייב.'+(window.__rl?' נרשם ביומן הדוחות.':window.__rle?' (לא נרשם ביומן הדוחות: '+window.__rle+')':''):'לא הועלה לדרייב: '+(conn.msg||'אין קליטה')+' הדוח ממתין ויישלח אוטומטית.';if(n===0){const m=await markDone();if(m)up.textContent+=' '+m}})})}catch(e){st.textContent='שגיאה: '+(e.message||e)}};
 $('#bk_s').onclick=async()=>{insp={name:$('#bk_n').value.trim(),id:$('#bk_i').value.trim()};try{await kv('set','insp',insp);$('#bk_m').textContent='נשמר בטלפון.'}catch(e){$('#bk_m').textContent='השמירה נכשלה.'}};
 /* ---------- drive ---------- */
 async function markDone(){try{const v=cur.vals;if(!cfg.url)return '';if(!(await loadInst()))return '';
@@ -642,10 +644,17 @@ function drawInst(){const dl=$('#il');dl.innerHTML='';inst.rows.forEach((r,i)=>{
 const URLRE=/^https:\/\/script\.google\.com\/(macros\/s\/[\w-]+|a\/macros\/[^\/]+\/s\/[\w-]+)\/exec$/;
 function cleanUrl(x){x=(x||'').trim().replace(/[?#].*$/,'');return x}
 function jsonp(u){return new Promise((ok,no)=>{const n='cb'+Date.now()+Math.floor(Math.random()*1e6),sc=document.createElement('script');const tm=setTimeout(()=>{cl();no(new Error('timeout'))},15000);function cl(){clearTimeout(tm);delete window[n];sc.remove()}window[n]=d=>{cl();ok(JSON.stringify(d))};sc.onerror=()=>{cl();no(new Error('load'))};sc.src=u+(u.includes('?')?'&':'?')+'callback='+n;document.head.appendChild(sc)})}
+async function whyDenied(){if(!window.ES_API)return 'התחבר מחדש.';try{const pin=await kv('get','pin');if(!pin||!pin.name)return 'לא נמצא משתמש מחובר בטלפון. היכנס מחדש.';
+const c=JSON.parse(await (await fetch(window.ES_API+'?action=ucheck&name='+encodeURIComponent(pin.name)+'&h='+pin.h)).text());
+if(c.status==='לא קיים')return 'המשתמש לא קיים בגיליון. הירשם מחדש.';if(c.status==='חסום')return 'המשתמש חסום. פנה למנהל.';if(c.status==='ממתין')return 'ההרשמה עדיין ממתינה לאישור המנהל.';
+if(c.status==='איפוס')return 'המנהל אישר איפוס קוד. סגור את האפליקציה והיכנס עם קוד חדש.';if(!c.same)return 'הקוד הוחלף ממכשיר אחר. היכנס מחדש עם הקוד החדש.';
+return 'המשתמש פעיל והקוד תואם, אבל האסימון נדחה. סגור את האפליקציה ופתח שוב. אם זה נשאר, פתח "אבחון" ושלח את התוצאה.'}catch(e){return ''}}
 async function call(post,gq){gq=gq||'';let t,det='';try{if(post){try{const r=await fetch(cfg.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:cfg.key,...post})});t=await r.text()}catch(e1){det=String(e1&&e1.message||e1);if(post.action!=='upload')throw e1;await fetch(cfg.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:cfg.key,...post})});await new Promise(r=>setTimeout(r,2500));t=await jsonp(cfg.url+'?key='+encodeURIComponent(cfg.key)+'&action=has&name='+encodeURIComponent(post.name));const h=JSON.parse(t);if(!h.has)throw new Error('not saved');t=JSON.stringify({ok:true})}}else{try{const r=await fetch(cfg.url+'?key='+encodeURIComponent(cfg.key)+gq);t=await r.text()}catch(e2){det=String(e2&&e2.message||e2);t=await jsonp(cfg.url+'?key='+encodeURIComponent(cfg.key)+gq)}}}catch(e){throw new Error(navigator.onLine?'אין תקשורת עם הסקריפט. ודא שהכתובת נכונה ושהפריסה מוגדרת "כל אחד". [פרט טכני: '+(det||String(e&&e.message||e))+']':'אין קליטה בטלפון.')}
 if(/^\s*</.test(t))throw new Error('גוגל מבקשת התחברות. בפריסה צריך להגדיר "מי יכול לגשת: כל אחד".');
 let j;try{j=JSON.parse(t)}catch(e){throw new Error('תשובה לא צפויה מהסקריפט.')}
-if(j.error==='bad key')throw new Error('הגישה לא מאושרת (המשתמש נחסם, ממתין לאישור או שהקוד שונה). התחבר מחדש.');
+if(j.error==='bad key'&&!call.h&&window.ES_API&&cfg.url===window.ES_API){call.h=1;let ok=false;try{const pin=await kv('get','pin');if(pin&&pin.name&&pin.h){const q='?name='+encodeURIComponent(pin.name)+'&h='+pin.h;const c=JSON.parse(await (await fetch(window.ES_API+q+'&action=ucheck')).text());if(c.ok&&c.status==='פעיל'&&c.same){const l=JSON.parse(await (await fetch(window.ES_API+q+'&action=ulogin')).text());if(l.token){cfg={url:window.ES_API,key:l.token};await kv('set','cfg',cfg);ok=true}}}}catch(e2){}
+if(ok){try{return await call(post,gq)}finally{call.h=0}}call.h=0}
+if(j.error==='bad key'){const why=await whyDenied();throw new Error('הגישה לא מאושרת: '+(why||'לא ניתן היה לברר את הסיבה. בדוק קליטה ופתח "אבחון".'))}
 if(j.error||j.ok===false)throw new Error(String(j.error||'שגיאה בסקריפט'));return j}
 async function qCount(){return((await kv('get','queue'))||[]).length}
 async function dstat(){const n=await qCount();const el=$('#ds');if(!cfg.url){el.textContent='לא מחובר. הדבק את כתובת הסקריפט.';return}
@@ -653,16 +662,16 @@ const q=n?' '+n+' דוחות ממתינים להעלאה.':'';
 el.textContent=conn.ok?`מחובר לדרייב. ${inst.rows.length} מוסדות ברשימה.${q}`:`לא מחובר: ${conn.msg||'עדיין לא נבדק'}${inst.rows.length?' (ברשימה שמורה בטלפון: '+inst.rows.length+' מוסדות).':''}${q}`}
 async function loadInst(){if(!cfg.url)return false;if(!URLRE.test(cfg.url)){conn={ok:false,msg:'הכתובת לא נראית כמו כתובת סקריפט (צריכה להתחיל ב-https://script.google.com/ ולהסתיים ב-/exec).'};dstat();return false}
 try{const j=await call();inst={headers:j.headers,rows:j.rows,ts:Date.now()};await kv('set','inst',inst);const mm=mkMap(inst.headers);map=mm.m;drawInst();conn={ok:true,msg:''};$('#gm').textContent=mm.un.length?'עמודות בגיליון שלא הותאמו: '+mm.un.join(', '):'כל העמודות הותאמו.'}catch(e){conn={ok:false,msg:e.message||String(e)};$('#gm').textContent=''}await dstat();return conn.ok}
-async function flush(){if(!cfg.url||!navigator.onLine)return -1;let q=(await kv('get','queue'))||[];if(!q.length)return 0;const left=[];let err='';for(const it of q){try{await call({action:'upload',name:it.name,data:it.data});if(cur&&cur.exported&&cur.exported.name===it.name){cur.exported.uploaded=Date.now();save()}}catch(e){err=e.message||String(e);left.push(it)}}await kv('set','queue',left);if(err){conn={ok:false,msg:err};}else conn={ok:true,msg:''};showLast();dstat();return left.length}
+async function flush(){if(!cfg.url||!navigator.onLine)return -1;let q=(await kv('get','queue'))||[];if(!q.length)return 0;const left=[];let err='';for(const it of q){try{const uj=await call({action:'upload',name:it.name,data:it.data,rep:it.rep});if(uj&&uj.log&&String(uj.log).indexOf('error')!==0)window.__rl=1;else if(uj&&uj.log)window.__rle=uj.log;if(cur&&cur.exported&&cur.exported.name===it.name){cur.exported.uploaded=Date.now();save()}}catch(e){err=e.message||String(e);left.push(it)}}await kv('set','queue',left);if(err){conn={ok:false,msg:err};}else conn={ok:true,msg:''};showLast();dstat();return left.length}
 const b64=u8=>{let s='';for(let i=0;i<u8.length;i+=32768)s+=String.fromCharCode.apply(null,u8.subarray(i,i+32768));return btoa(s)};
-async function enqueue(name,u8){if(!cfg.url)return false;const q=(await kv('get','queue'))||[];const i=q.findIndex(x=>x.name===name);const it={name,data:b64(u8)};if(i>=0)q[i]=it;else q.push(it);await kv('set','queue',q);dstat();return true}
+async function enqueue(name,u8,rep){if(!cfg.url)return false;const q=(await kv('get','queue'))||[];const i=q.findIndex(x=>x.name===name);const it={name,data:b64(u8)};if(rep)it.rep=rep;if(i>=0)q[i]=it;else q.push(it);await kv('set','queue',q);dstat();return true}
 $('#gs').onclick=async()=>{$('#gm').textContent='בודק חיבור...';const ok=await loadInst();$('#gm').textContent=ok?$('#gm').textContent:'החיבור נכשל. ראה הסבר למעלה.';if(ok)flush()};
 $('#gq').onclick=async()=>{$('#gm').textContent='שולח...';const n=await flush();$('#gm').textContent=n===-1?'אין כתובת סקריפט או אין קליטה.':n?n+' עדיין ממתינים. '+conn.msg:'הכל הועלה.'};
 window.addEventListener('online',()=>flush());
 $('#ip').onchange=()=>{const v=$('#ip').value;const i=[...$('#il').options].findIndex(o=>o.value===v);if(i<0)return;const rows=inst.rows.filter(r=>{const o=rowObj(r);return o.name||o.symbol});const o=rowObj(rows[i]);const keep=vals();const nv={...keep};ALL.forEach(([k])=>{nv[k]=''});A.forEach(([k])=>{});Object.keys(o).forEach(k=>{if(k==='safetyFile'||k==='firstAid'){if(['קיים','חסר'].includes(o[k]))nv[k]=o[k]}else nv[k]=o[k]});['students','classes'].forEach(k=>{nv['c_'+k]=true});if(nv.email)nv.c_email=nv.c_email!==false;setVals(nv);save();$('#im').textContent='הפרטים מולאו מהגיליון. אפשר לתקן.';$('#ip').value=''};
 $('#ia').onclick=async()=>{const m=$('#im');if(!cfg.url){m.textContent='קודם חבר את הדרייב (לשונית דוחות).';return}if(!conn.ok){await loadInst();if(!conn.ok){m.textContent='אין חיבור: '+conn.msg;return}}const v=vals();if(!v.name){m.textContent='חסר שם מוסד.';return}const row={};Object.keys(map).forEach(k=>{if(v[k]!==undefined&&v[k]!=='')row[inst.headers[map[k]]]=v[k]});m.textContent='שומר בגיליון...';try{const j=await call({action:'inst',row,match:inst.headers[map.symbol]||''});m.textContent='המוסד נשמר בגיליון ('+(j.updated?'עודכן':'נוסף')+').';loadInst()}catch(e){m.textContent='לא נשמר: '+(e.message||e)}};
 /* ---------- start ---------- */
-(async()=>{try{insp=(await kv('get','insp'))||insp;$('#bk_n').value=insp.name;$('#bk_i').value=insp.id;let ct=await kv('get','customTpl');if(ct&&!okZip(ct)){ct=null;try{await kv('del','customTpl')}catch(x){}}tpl=ct||master();if(ct)$('#tm').textContent='משתמש בתבנית מותאמת שנשמרה. אפשר לחזור למובנית.';cfg=(await kv('get','cfg'))||cfg;$('#gu').value=cfg.url;$('#gk').value=cfg.key;inst=(await kv('get','inst'))||inst;map=mkMap(inst.headers).m;drawInst();dstat();loadInst().then(flush);const ix=(await kv('get','idx'))||{};drawL(ix);const id=await kv('get','cur');if(id&&ix[id]){await openR(id)}else{setVals({});tab('reports')}}catch(e){tpl=tpl||master();setVals({});tab('reports');$('#nm').textContent='שמירה בטלפון לא זמינה בדפדפן הזה.'}
+(async()=>{try{insp=(await kv('get','insp'))||insp;$('#bk_n').value=insp.name;$('#bk_i').value=insp.id;let ct=await kv('get','customTpl');if(ct&&!okZip(ct)){ct=null;try{await kv('del','customTpl')}catch(x){}}tpl=ct||master();if(ct)$('#tm').textContent='משתמש בתבנית מותאמת שנשמרה. אפשר לחזור למובנית.';cfg=(await kv('get','cfg'))||cfg;$('#gu').value=cfg.url;$('#gk').value=cfg.key;inst=(await kv('get','inst'))||inst;map=mkMap(inst.headers).m;drawInst();dstat();loadInst().then(flush);const ix=(await kv('get','idx'))||{};drawL(ix);const id=await kv('get','cur');let fin=false;if(id&&ix[id]){const o0=await kv('get','r:'+id);fin=!!(o0&&o0.exported)}if(id&&ix[id]&&!fin){await openR(id)}else{if(fin)await kv('set','cur','');cur=null;setVals({});banner();drawS();tab('reports')}}catch(e){tpl=tpl||master();setVals({});tab('reports');$('#nm').textContent='שמירה בטלפון לא זמינה בדפדפן הזה.'}
 try{if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}})();
 
 /* ---------- voice, location, backup (v1.4) ---------- */
@@ -683,7 +692,7 @@ $('#bkx').onclick=async()=>{const m=$('#bkm');try{const ix=(await kv('get','idx'
  const reports=[];for(const id of ids){const o=await kv('get','r:'+id);if(o)reports.push(o)}
  const txt=JSON.stringify({app:'electrosafe',v:1,ts:Date.now(),counter:(await kv('get','counter'))||1000,reports},(k,v)=>v&&v.constructor===Uint8Array?{$u8:b64(v)}:v);
  const u=URL.createObjectURL(new Blob([txt],{type:'application/json'}));const a=el('a');a.href=u;a.download='ElectroSafe גיבוי '+iso()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);
- m.textContent='נשמר קובץ גיבוי עם '+reports.length+' דוחות (תיקיית ההורדות). כדאי להעביר אותו לדרייב.'}catch(e){m.textContent='הגיבוי נכשל: '+(e.message||e)}};
+ await kv('set','lastBk',Date.now());m.textContent='נשמר קובץ גיבוי עם '+reports.length+' דוחות (תיקיית ההורדות). כדאי להעביר אותו לדרייב.'}catch(e){m.textContent='הגיבוי נכשל: '+(e.message||e)}};
 $('#bkr').onclick=()=>$('#bkf').click();
 $('#bkf').onchange=async e=>{const m=$('#bkm'),f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text(),(k,v)=>v&&v.$u8!==undefined?unb64(v.$u8):v);if(j.app!=='electrosafe'||!Array.isArray(j.reports))throw new Error('זה לא קובץ גיבוי של ElectroSafe.');
  const ix=(await kv('get','idx'))||{};let add=0,skip=0,mx=0;for(const o of j.reports){if(!o||!o.id)continue;mx=Math.max(mx,+o.num||0);const old=ix[o.id]&&await kv('get','r:'+o.id);if(old&&(old.ts||0)>=(o.ts||0)){skip++;continue}await kv('set','r:'+o.id,o);ix[o.id]={num:o.num,name:(o.vals&&o.vals.name)||'',date:o.vals&&o.vals.date,ts:o.ts};add++}
@@ -697,7 +706,7 @@ const $=i=>document.getElementById(i),L=$('lock'),T=$('lt'),M=$('lm'),U=$('l0'),
 const hex=u=>[...new Uint8Array(u)].map(x=>x.toString(16).padStart(2,'0')).join('');
 const unhex=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
 async function hp(p,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);return hex(await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},k,256))}
-const API='https://script.google.com/macros/s/AKfycbx5USLH4W5cNN34HebAMf2knuJAGT4uss_qmxEO9d6swMNCa6wKKhwQQysvy3JwmYoJ/exec'; /* כתובת ציבורית של השירות. הגישה מוגנת באישור משתמש, לא בסוד */
+const API='https://script.google.com/macros/s/AKfycbx5USLH4W5cNN34HebAMf2knuJAGT4uss_qmxEO9d6swMNCa6wKKhwQQysvy3JwmYoJ/exec';window.ES_API=API; /* כתובת ציבורית של השירות. הגישה מוגנת באישור משתמש, לא בסוד */
 const E=encodeURIComponent,qs=o=>Object.keys(o).map(k=>'&'+k+'='+E(o[k])).join('');
 const wait=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms))]);
 let rec=null,cf=null,mode='',hiddenAt=0,busy=false,oldH='';
@@ -756,6 +765,48 @@ $('lchg').onclick=()=>{if(rec)view('chg')};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now()}else if(rec&&mode===''&&hiddenAt&&Date.now()-hiddenAt>300000){view('enter')}});
 (async()=>{try{cf=await kv('get','cfg');rec=await kv('get','pin')}catch(e){M.textContent='לא ניתן לגשת לאחסון בדפדפן: '+(e&&e.message||e);return}
  view(rec&&rec.name?'enter':'login')})();
+})();
+
+/* ---------- עדכון גרסה אוטומטי: כשיש גרסה חדשה, הדף מתרענן לבד פעם אחת ---------- */
+(function(){if(!('serviceWorker' in navigator))return;
+let want=false,done=false;
+function can(){const a=document.activeElement,t=a&&a.tagName;if((t==='INPUT'||t==='TEXTAREA')&&a.value&&a.type!=='file')return false;const st=document.getElementById('st');if(st&&/יוצר קובץ|מעלה/.test(st.textContent||''))return false;const up=document.getElementById('up');if(up&&/מעלה לדרייב/.test(up.textContent||''))return false;return true}
+function go(){if(done)return;let n=0;try{n=+(sessionStorage.getItem('esr')||0)}catch(e){}
+ if(n>=2)return;if(!can()){setTimeout(go,3000);return}done=true;try{sessionStorage.setItem('esr',String(n+1))}catch(e){}
+ const m=document.getElementById('vm');if(m){m.textContent='יוצאת גרסה חדשה, מרענן...';m.hidden=false}setTimeout(()=>location.reload(),600)}
+navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='new-version'){want=true;go()}});
+setTimeout(()=>{try{sessionStorage.removeItem('esr')}catch(e){}},120000);
+})();
+
+/* ---------- אבחון ובדיקת עדכון ---------- */
+(function(){const APPV='2.3.0',$$=x=>document.getElementById(x);
+const wt=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('זמן קצוב')),ms))]);
+const ago=t=>{if(!t)return 'אין';const m=Math.round((Date.now()-t)/60000);return m<60?m+' דקות':m<1440?Math.round(m/60)+' שעות':Math.round(m/1440)+' ימים'};
+$$('dg').onclick=async()=>{const o=$$('do'),L=[],add=(k,v)=>L.push(k+': '+v);o.textContent='בודק...';$$('dc').hidden=true;
+ try{add('גרסה',APPV);const ua=navigator.userAgent,cm=ua.match(/Chrome\/(\d+)/),an=ua.match(/Android ([\d.]+)/);add('דפדפן',(cm?'Chrome '+cm[1]:'אחר')+(an?', Android '+an[1]:''));add('קליטה',navigator.onLine?'יש':'אין');
+ let pin=null;try{pin=await kv('get','pin')}catch(e){}
+ add('משתמש מקומי',pin&&pin.name?pin.name:'אין');add('אסימון בטלפון',cfg&&cfg.key?'קיים ('+String(cfg.key).split(':')[0]+')':'חסר');
+ if(navigator.onLine&&window.ES_API&&pin&&pin.name){try{const c=JSON.parse(await wt((await wt(fetch(window.ES_API+'?action=ucheck&name='+encodeURIComponent(pin.name)+'&h='+pin.h),9000)).text(),9000));add('סטטוס בגיליון',c.status||'?');add('הקוד תואם לגיליון',c.same?'כן':'לא')}catch(e){add('סטטוס בגיליון','לא נבדק ('+(e.message||e)+')')}}
+ else add('סטטוס בגיליון','לא נבדק');
+ if(navigator.onLine&&cfg&&cfg.url){try{const ok=await wt(loadInst(),15000);add('גישה לנתונים',ok?'תקינה, '+inst.rows.length+' מוסדות':'נכשלה: '+(conn.msg||'?'))}catch(e){add('גישה לנתונים','לא נבדקה ('+(e.message||e)+')')}}else add('גישה לנתונים','לא נבדקה');
+ const q=(await kv('get','queue'))||[];add('דוחות שממתינים להעלאה',q.length?q.length+' ('+q.map(x=>x.name).join(', ')+')':'0');
+ const ix=(await kv('get','idx'))||{};add('דוחות בטלפון',Object.keys(ix).length);
+ if(cur&&cur.exported)add('דוח אחרון',cur.exported.name+', נוצר לפני '+ago(cur.exported.ts)+(cur.exported.uploaded?', הועלה לפני '+ago(cur.exported.uploaded):', לא הועלה'));
+ const lb=await kv('get','lastBk');add('גיבוי אחרון',lb?'לפני '+ago(lb):'אין');
+ if(Object.keys(ix).length&&(!lb||Date.now()-lb>7*864e5))add('המלצה','לגבות את הדוחות (אין גיבוי מהשבוע האחרון)');
+ try{add('JSZip',typeof JSZip!=='undefined'?JSZip.version:'חסר')}catch(e){}
+ try{const rg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();add('עבודה בלי קליטה',rg&&rg.active?'פעיל':'לא פעיל');const ks=await caches.keys();add('מטמון',ks.join(', ')||'ריק')}catch(e){add('עבודה בלי קליטה','לא ידוע')}
+ try{add('אחסון קבוע',navigator.storage&&navigator.storage.persisted?(await navigator.storage.persisted()?'כן':'לא'):'לא ידוע')}catch(e){}
+ }catch(e){L.push('שגיאה באבחון: '+(e.message||e))}
+ o.textContent=L.join('\n');$$('dc').hidden=false};
+$$('dc').onclick=async()=>{const t=$$('do').textContent;try{await navigator.clipboard.writeText(t);$$('dm').textContent='הועתק. אפשר להדביק ולשלוח.'}catch(e){$$('dm').textContent='לא ניתן להעתיק אוטומטית. סמן את הטקסט והעתק ידנית.'}};
+$$('du').onclick=async()=>{const m=$$('dm');if(!navigator.onLine){m.textContent='אין קליטה. אי אפשר לבדוק עדכון.';return}m.textContent='בודק...';
+ try{const r=await wt(fetch(location.pathname,{cache:'no-cache'}),12000);if(!r.ok||r.redirected)throw new Error('תשובה לא תקינה');const t=await r.text();const mm=t.match(/ElectroSafe · גרסה ([\d.]+)</);const nv=mm?mm[1]:'';
+ if(!nv){m.textContent='לא הצלחתי לזהות את גרסת השרת.';return}
+ const num=v=>v.split('.').map(Number),A=num(nv),B=num(APPV);const newer=A[0]>B[0]||(A[0]===B[0]&&(A[1]>B[1]||(A[1]===B[1]&&A[2]>B[2])));
+ if(!newer){m.textContent='הגרסה שלך ('+APPV+') היא העדכנית. בשרת: '+nv+'.';return}
+ try{const c=await caches.open('electrosafe-v1');await c.put('./',new Response(t,{headers:{'content-type':'text/html; charset=utf-8'}}))}catch(e){}
+ m.textContent='יש גרסה חדשה ('+nv+'). מרענן...';setTimeout(()=>location.reload(),800)}catch(e){m.textContent='הבדיקה נכשלה: '+(e.message||e)}};
 })();
 </script>
 </body>
