@@ -64,7 +64,7 @@ button.chip.on{background:var(--ok);color:#fff;border-color:var(--ok)}
 <section><h2>תבנית הדוח</h2><div class="m" id="tm">הדוח בנוי על דוח המבדק הראשי, מובנה באפליקציה. אין צורך לבחור קובץ.</div><details><summary class="m">החלפת התבנית (למתקדמים)</summary><input id="tpl" type="file" accept=".docx"><button id="tr" class="s">חזור לתבנית המובנית</button></details></section>
 <section><h2>גיבוי</h2><div class="m">כל הדוחות והתמונות שבטלפון לקובץ אחד. מומלץ לגבות מדי פעם. הקובץ לא כולל קודים, מפתחות או הגדרות דרייב.</div><button id="bkx" class="s">גבה את כל הדוחות לקובץ</button><button id="bkr" class="s">שחזר מקובץ גיבוי</button><input id="bkf" type="file" accept=".json,application/json" hidden><div class="m" id="bkm"></div></section>
 <button id="lchg" class="s">שינוי קוד כניסה</button>
-<div class="m" style="text-align:center">ElectroSafe · גרסה 1.4</div>
+<div class="m" style="text-align:center">ElectroSafe · גרסה 1.5</div>
 </div>
 
 <div id="v_info" hidden><section><h2>פרטי המוסד</h2>
@@ -705,7 +705,7 @@ const TT={login:'כניסה למשתמש',reg:'הרשמת משתמש חדש',rst
 const BT={login:'כניסה',reg:'הרשמה',rst:'קבע קוד חדש',enter:'כניסה',chg:'המשך',new:'שמור קוד'};
 const MM={login:'הקלד את שם המשתמש והקוד שבחרת בהרשמה. נדרשת קליטה.',reg:'בחר שם משתמש וקוד של 4 עד 8 ספרות. נדרשת קליטה.',rst:'אחרי שהמנהל אישר איפוס, בחר כאן קוד חדש. נדרשת קליטה.',chg:'הקלד את הקוד הנוכחי.',new:'בחר קוד חדש של 4 עד 8 ספרות. נדרשת קליטה.'};
 function view(m,msg,name){mode=m;L.hidden=false;const nw=m==='login'||m==='reg'||m==='rst';
- U.hidden=K.hidden=!(nw&&!cfgOk());N.hidden=!nw;A.hidden=false;B.hidden=!(m==='reg'||m==='rst'||m==='new');G.hidden=false;
+ U.hidden=K.hidden=!nw;if(nw&&cf){if(cf.url)U.value=cf.url;if(cf.key)K.value=cf.key}N.hidden=!nw;A.hidden=false;B.hidden=!(m==='reg'||m==='rst'||m==='new');G.hidden=false;
  C.hidden=!(m==='chg'||m==='new'||(m==='rst'&&!!rec));S.hidden=!(nw||m==='enter');
  $('s1').hidden=$('s2').hidden=m==='enter';['s1','s2','s3'].forEach((x,i)=>$(x).classList.toggle('on',['login','reg','rst'][i]===m));
  A.value=B.value='';if(name!==undefined)N.value=name;
@@ -722,7 +722,7 @@ async function status(){ // בדיקת מצב מול הגיליון. מחזיר 
 async function throttle(){const f=(await kv('get','pinf'))||{n:0,until:0};if(f.until>Date.now()){M.textContent='יותר מדי ניסיונות. נסה שוב בעוד '+Math.ceil((f.until-Date.now())/1000)+' שניות.';return null}return f}
 async function submit(){if(busy)return;busy=true;G.disabled=true;const v=A.value.trim();try{
  if(mode==='login'||mode==='reg'||mode==='rst'){
-  if(!cfgOk()){const u=U.value.trim().replace(/[?#].*$/,''),k=K.value.trim();if(!URLRE.test(u)){M.textContent='כתובת הסקריפט לא תקינה. בקש אותה מהמנהל.';return}if(!k){M.textContent='חסר מפתח. בקש אותו מהמנהל.';return}cf={url:u,key:k}}
+  {const u=U.value.trim().replace(/[?#].*$/,''),k=K.value.trim();if(!URLRE.test(u)){M.textContent='כתובת הסקריפט לא תקינה. בקש אותה מהמנהל.';return}if(!k){M.textContent='חסר מפתח. בקש אותו מהמנהל.';return}cf={url:u,key:k}}
   const name=N.value.trim();if(name.length<2||name.length>30){M.textContent='שם משתמש: 2 עד 30 תווים.';return}
   if(!okCode(v)){M.textContent='הקוד חייב להיות 4 עד 8 ספרות.';return}
   if(mode!=='login'&&v!==B.value.trim()){M.textContent='שני הקודים אינם זהים.';return}
