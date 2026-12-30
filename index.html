@@ -9,8 +9,8 @@
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
 <style>
-:root{--bg:#fff;--fg:#1d2733;--mut:#5b6773;--card:#f3f5f8;--line:#d5dbe3;--ac:#1456a0;--acf:#fff;--ok:#1b7a3d}
-@media(prefers-color-scheme:dark){:root{--bg:#14181d;--fg:#e8edf2;--mut:#9aa6b2;--card:#1d242c;--line:#33404d;--ac:#6aa9ee;--acf:#0c1218;--ok:#5fd08a}}
+:root{--bg:#fff;--fg:#1d2733;--mut:#5b6773;--card:#f3f5f8;--line:#d5dbe3;--ac:#1456a0;--acf:#fff;--ok:#1b7a3d;--okf:#fff;--fl:#76838f;--warn:#b03024}
+@media(prefers-color-scheme:dark){:root{--bg:#14181d;--fg:#e8edf2;--mut:#9aa6b2;--card:#1d242c;--line:#33404d;--ac:#6aa9ee;--acf:#0c1218;--ok:#5fd08a;--okf:#0c1218;--fl:#738394;--warn:#ff8f80}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;max-width:640px;margin-inline:auto;padding:0 12px calc(24px + env(safe-area-inset-bottom,0px))}
 header{position:sticky;top:0;background:var(--bg);padding:calc(8px + env(safe-area-inset-top,0px)) 0 8px;z-index:5;border-bottom:1px solid var(--line);margin-bottom:12px}
@@ -20,17 +20,17 @@ header{position:sticky;top:0;background:var(--bg);padding:calc(8px + env(safe-ar
 h2{font-size:17px;margin:0 0 8px}
 section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
 label{display:block;font-size:13px;color:var(--mut);margin:8px 0 2px}
-input,select,button{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;width:100%}
-input[type=checkbox]{width:auto}
+input,select,textarea,button{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--fl);border-radius:8px;padding:10px;width:100%;min-height:44px} textarea{display:block;resize:none;overflow:hidden} :focus-visible,.bt:has(+input:focus-visible){outline:3px solid var(--ac);outline-offset:2px}
+input[type=checkbox]{width:24px;height:24px;min-height:0;padding:0;margin:0;flex:none;accent-color:var(--ac)} .lh{display:flex;justify-content:space-between;align-items:flex-end;gap:6px}.lh label.ck{display:flex;align-items:center;gap:6px;min-height:44px;margin:0;white-space:nowrap} summary{padding:14px 0} .vh{position:absolute;width:1px;height:1px;min-height:0;padding:0;border:0;opacity:0;pointer-events:none} #lock:not([hidden])~*{visibility:hidden}
 button{background:var(--ac);color:var(--acf);border:0;font-weight:600;cursor:pointer;margin-top:8px}
-button.s{background:var(--bg);color:var(--fg);border:1px solid var(--line);font-weight:400;text-align:start}
-button.chip{display:inline-block;width:auto;margin:4px 0 0 6px;padding:6px 10px;font-size:14px}
-button.chip.on{background:var(--ok);color:#fff;border-color:var(--ok)}
-.g{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+button.s{background:var(--bg);color:var(--fg);border:1px solid var(--fl);font-weight:400;text-align:start}
+button.chip{display:inline-block;width:auto;margin:6px 0 0 8px;padding:10px 12px;font-size:14px}
+button.chip.on{background:var(--ok);color:var(--okf);border-color:var(--ok)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;align-items:end}
 .m{color:var(--mut);font-size:13px}.ok{color:var(--ok);font-weight:600}
 .bt{display:block;text-align:center;background:var(--ac);color:var(--acf);border-radius:12px;padding:22px 10px;font-size:20px;font-weight:700;margin:0 0 8px;cursor:pointer}
 .bt.l{background:var(--bg);color:var(--fg);border:1px solid var(--line);padding:10px;font-size:15px;font-weight:500}
-.shot{display:flex;gap:8px;align-items:center;margin-top:10px}.shot img{height:72px;width:auto;border-radius:6px}.shot input{flex:1}.shot button.x{width:44px;margin:0;padding:10px 0;text-align:center}
+.shot{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.shot div{display:flex;gap:8px;align-items:center}.shot div+div{margin-top:8px;align-items:flex-start}.shot img{height:72px;width:auto;border-radius:6px}.shot textarea{flex:1;width:auto;min-width:0}.shot button.x{width:auto;min-width:64px;margin:0;margin-inline-start:auto;text-align:center}.shot button.x.sure{background:#c0392b;color:#fff;border-color:#c0392b}
 .card{border-top:1px solid var(--line);padding:10px 0}.card img{height:90px;border-radius:6px;float:inline-start;margin-inline-end:10px}.card:after{content:"";display:block;clear:both}
 .row{display:flex;gap:8px;align-items:center;margin-top:8px}.row button{margin:0}
 .rep{display:flex;gap:8px;align-items:center;margin-top:8px}.rep button{margin:0}.rep .t{flex:1}
@@ -38,14 +38,14 @@ button.chip.on{background:var(--ok);color:#fff;border-color:var(--ok)}
 .lk{width:100%;max-width:340px;text-align:center}.lk input{text-align:center;margin-top:8px}.lk input.c{font-size:22px;letter-spacing:6px}.lk .m{margin-top:6px}.lk input.c::placeholder{font-size:15px;letter-spacing:0}
 .lk .sw{display:flex;gap:6px;margin-top:10px}.lk .sw button{margin:0;padding:8px 4px;font-size:14px;text-align:center}.lk .sw button.on{background:var(--ac);color:var(--acf);border-color:var(--ac)}
 .row input{flex:1;width:auto}.mic{width:48px;margin:0;padding:10px 0;text-align:center}.mic.on{background:#c0392b;color:#fff;border-color:#c0392b}
-#vm{position:fixed;bottom:16px;inset-inline:16px;background:#222;color:#fff;padding:10px 12px;border-radius:10px;text-align:center;z-index:50;font-size:14px}#vm:empty{display:none}
+#vm{position:fixed;bottom:16px;inset-inline:16px;background:#222;color:#fff;padding:10px 12px;border-radius:10px;text-align:center;z-index:50;font-size:14px}#vm{pointer-events:none}#vm:empty{opacity:0}
 #sm{margin-bottom:8px;font-size:14px}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
-<div id="vm"></div>
-<div id="lock"><div class="lk"><h2 id="lt">ElectroSafe</h2><div class="m" id="lm">טוען...</div>
+<div id="vm" role="status"></div>
+<div id="lock"><div class="lk"><h2 id="lt">ElectroSafe</h2><div class="m" id="lm" role="status">טוען...</div>
 <input id="l0" placeholder="כתובת הסקריפט (מהמנהל)" dir="ltr" autocomplete="off" hidden><input id="lk" placeholder="מפתח (מהמנהל)" dir="ltr" autocomplete="off" hidden>
 <input id="ln" placeholder="שם משתמש" autocomplete="off" hidden>
 <input id="l1" class="c" type="password" inputmode="numeric" autocomplete="off" placeholder="קוד כניסה" dir="ltr" hidden><input id="l2" class="c" type="password" inputmode="numeric" autocomplete="off" placeholder="הקלד שוב לאישור" dir="ltr" hidden>
@@ -55,34 +55,34 @@ button.chip.on{background:var(--ok);color:#fff;border-color:var(--ok)}
 <div class="tabs"><button data-t="reports">דוחות</button><button data-t="info">פרטי מוסד</button><button data-t="shoot">צילום</button><button data-t="finish">סיום</button></div></header>
 
 <div id="v_reports">
-<section><button id="nw" style="margin-top:0">+ דוח חדש</button><div class="m" id="nm"></div><div id="rl"></div></section>
-<section><h2>פרטי הבודק</h2><div class="m">נרשמים בכל דוח. נשמרים רק בטלפון הזה.</div><label>שם הבודק</label><input id="bk_n" autocomplete="off"><label>מספר מזהה (כפי שמופיע בדוח)</label><input id="bk_i" inputmode="numeric" dir="ltr" autocomplete="off"><button id="bk_s" class="s">שמור פרטי בודק</button><div class="m" id="bk_m"></div></section>
+<section><button id="nw" style="margin-top:0">+ דוח חדש</button><div class="m" id="nm" role="status"></div><div id="rl"></div></section>
+<section><h2>פרטי הבודק</h2><div class="m">נרשמים בכל דוח. נשמרים רק בטלפון הזה.</div><label for="bk_n">שם הבודק</label><input id="bk_n" autocomplete="off"><label for="bk_i">מספר מזהה (כפי שמופיע בדוח)</label><input id="bk_i" inputmode="numeric" dir="ltr" autocomplete="off"><button id="bk_s" class="s">שמור פרטי בודק</button><div class="m" id="bk_m" role="status"></div></section>
 <section><h2>חיבור לדרייב</h2><div class="m" id="ds">לא מחובר. התחבר בכניסה לאפליקציה.</div>
 <div hidden><input id="gu"><input id="gk"></div>
-<button id="gs" class="s">רענן רשימת מוסדות</button><button id="gq" class="s">שלח עכשיו דוחות שממתינים</button><div class="m" id="gm"></div></section>
-<section><h2>אבחון</h2><div class="m">בדיקה אחת שמראה גרסה, חיבור, משתמש ומצב ההעלאה. אפשר להעתיק ולשלוח. לא כולל קודים או אסימונים.</div><button id="dg" class="s">בדוק עכשיו</button><button id="du" class="s">בדוק עדכון גרסה</button><div class="m" id="dm"></div><pre class="m" id="do" dir="rtl" style="white-space:pre-wrap;user-select:text;text-align:right"></pre><button id="dc" class="s" hidden>העתק את האבחון</button></section>
-<section><h2>תבנית הדוח</h2><div class="m" id="tm">הדוח בנוי על דוח המבדק הראשי, מובנה באפליקציה. אין צורך לבחור קובץ.</div><details><summary class="m">החלפת התבנית (למתקדמים)</summary><input id="tpl" type="file" accept=".docx"><button id="tr" class="s">חזור לתבנית המובנית</button></details></section>
-<section><h2>גיבוי</h2><div class="m">כל הדוחות והתמונות שבטלפון לקובץ אחד. מומלץ לגבות מדי פעם. הקובץ לא כולל קודים, מפתחות או הגדרות דרייב.</div><button id="bkx" class="s">גבה את כל הדוחות לקובץ</button><button id="bkr" class="s">שחזר מקובץ גיבוי</button><input id="bkf" type="file" accept=".json,application/json" hidden><div class="m" id="bkm"></div></section>
+<button id="gs" class="s">רענן רשימת מוסדות</button><button id="gq" class="s">שלח עכשיו דוחות שממתינים</button><div class="m" id="gm" role="status"></div></section>
+<section><h2>אבחון</h2><div class="m">בדיקה אחת שמראה גרסה, חיבור, משתמש ומצב ההעלאה. אפשר להעתיק ולשלוח. לא כולל קודים או אסימונים.</div><button id="dg" class="s">בדוק עכשיו</button><button id="du" class="s">בדוק עדכון גרסה</button><div class="m" id="dm" role="status"></div><pre class="m" id="do" dir="rtl" style="white-space:pre-wrap;user-select:text;text-align:right"></pre><button id="dc" class="s" hidden>העתק את האבחון</button></section>
+<section><h2>תבנית הדוח</h2><div class="m" id="tm">הדוח בנוי על דוח המבדק הראשי, מובנה באפליקציה. אין צורך לבחור קובץ.</div><details><summary class="m">החלפת התבנית (למתקדמים)</summary><input id="tpl" aria-label="בחירת קובץ תבנית" type="file" accept=".docx"><button id="tr" class="s">חזור לתבנית המובנית</button></details></section>
+<section><h2>גיבוי</h2><div class="m">כל הדוחות והתמונות שבטלפון לקובץ אחד. מומלץ לגבות מדי פעם. הקובץ לא כולל קודים, מפתחות או הגדרות דרייב.</div><button id="bkx" class="s">גבה את כל הדוחות לקובץ</button><button id="bkr" class="s">שחזר מקובץ גיבוי</button><input id="bkf" type="file" accept=".json,application/json" hidden><div class="m" id="bkm" role="status"></div></section>
 <button id="lchg" class="s">שינוי קוד כניסה</button>
-<div class="m" style="text-align:center">ElectroSafe · גרסה 2.4.0</div>
+<div class="m" style="text-align:center">ElectroSafe · גרסה 2.4.1</div>
 </div>
 
 <div id="v_info" hidden><section><h2>פרטי המוסד</h2>
-<label>חיפוש מוסד מהגיליון (שם, סמל או ישוב)</label><input id="ip" list="il" placeholder="התחל להקליד..." autocomplete="off"><datalist id="il"></datalist><div class="m" id="im"></div><button id="ia" class="s">שמור / עדכן את המוסד בגיליון</button>
+<label for="ip">חיפוש מוסד מהגיליון (שם, סמל או ישוב)</label><input id="ip" list="il" placeholder="התחל להקליד..." autocomplete="off"><datalist id="il"></datalist><div class="m" id="im" role="status"></div><button id="ia" class="s">שמור / עדכן את המוסד בגיליון</button>
 <div class="m">"בדוח" = השדה יירשם בדוח. בלי סימון הוא נשמר רק לשימושך.</div><div class="g" id="fm"></div></section></div>
 
 <div id="v_shoot" hidden><section>
-<label>מיקום נוכחי (יתווסף אוטומטית לכל תמונה חדשה)</label><div class="row" style="margin-bottom:10px"><input id="loc" placeholder="למשל: כיתה ז קומה ב'" autocomplete="off"><button class="s mic" id="loc_m" hidden>🎤</button></div>
-<label class="bt" for="cam">📷 צלם</label><input id="cam" type="file" accept="image/*" capture="environment" hidden>
-<label class="bt l" for="gal">בחר מהגלריה</label><input id="gal" type="file" accept="image/*" multiple hidden>
+<label for="loc">מיקום נוכחי (יתווסף אוטומטית לכל תמונה חדשה)</label><div class="row" style="margin-bottom:10px"><input id="loc" placeholder="למשל: כיתה ז קומה ב'" autocomplete="off"><button class="s mic" id="loc_m" aria-label="הקלדת מיקום בקול" hidden>🎤</button></div>
+<label class="bt" for="cam">📷 צלם</label><input id="cam" class="vh" type="file" accept="image/*" capture="environment">
+<label class="bt l" for="gal">בחר מהגלריה</label><input id="gal" class="vh" type="file" accept="image/*" multiple>
 <div class="m">אחרי כל תמונה כתוב מה ואיפה, למשל: ארון כיתה ז קומה ב'. את הסעיף נבחר בסוף. (<span id="cnt">0</span> תמונות)</div>
 <div id="sl"></div></section></div>
 
 <div id="v_finish" hidden><section><h2>סיום: סעיפים וקדימות</h2><div id="sm"></div><div class="m">הצעות הסעיפים אוטומטיות. לחץ על הסעיף הנכון, חפש אחר, או השאר בלי סעיף.</div><div id="fin"></div></section>
-<section><button id="go" style="margin-top:0">צור קובץ וורד</button><div class="m" id="st"></div>
+<section><button id="go" style="margin-top:0">צור קובץ וורד</button><div class="m" id="st" role="status"></div>
 <div id="out" hidden><div class="ok" id="on"></div><div class="m">הקובץ יורד לתיקיית ההורדות (Downloads) בטלפון. "שתף" שולח אותו ישירות לדרייב, וואטסאפ, מייל ועוד.</div>
 <div class="row"><button id="sh" hidden>שתף / שמור ב...</button><button id="dw" class="s">הורד</button></div></div>
-<div class="m" id="up"></div><div class="m" id="lx"></div></section></div>
+<div class="m" id="up" role="status"></div><div class="m" id="lx"></div></section></div>
 <script>/*!
 
 JSZip v3.10.2 - A JavaScript class for generating and reading zip files
@@ -488,6 +488,41 @@ const HZ={
 "11.7":["גוף תאורה לא מוגן באולם ספורט", "סכנת שבירה ופציעה"],
 "11.9":["מכשיר התעמלות לתרגילי תנופה לא מותקן נכון", "סכנת פציעה"]
 };
+/* הנוסח המלא של דרישות שמקוצרות ב-DB. נפרד מ-DB כדי שהצעת הסעיפים לא תשתנה, וחל גם על דוחות שכבר שמורים בטלפון. */
+const FULL={
+"2.4":"אם האזור שמחוץ לשער הולכי הרגל צמוד לכביש, יש להתקין במקום מעקה בטיחות ממתכת בגובה לפחות 1 מ'. המעקה יקבע מול שער היציאה, על שפת המדרכה הצמודה לכביש. רוחב המעקה כרוחב השער בתוספת 2 מ' מכל צד.",
+"3.7":"אין להציב מתקנים והתקנים אחרים כמו עמודים, אנטנות, יחידות טרנספורמציה, הידראנטים או כל מתקן או התקן אחר בשטח החצר אלא לצורך הנובע מארגון החצר ומתפקודיה. מתקנים והתקנים אחרים שאינם חלק אורגני מארגון החצר ומתפקודיה כאמור, יגודרו באופן שתמנע גישה אליהם.",
+"3.8":"לא יחצו קווי חשמל ותקשורת עיליים את תחום חצר המוסד החינוכי, אלא יחוברו למבנים ולמתקנים באמצעות כבלים תת קרקעיים. במקרים מיוחדים שחייבים לחצות, הקווים יהיו בתוך מובילים.",
+"3.10":"ברזיות מי-שתייה תותקנה בקרבת שטחי הפעילויות של התלמידים, במקום מוצל ומרוחק ממעברים ומצירי תנועה. מתקן השתייה לא ירוצף באבן חלקה וכד', כדי למנוע החלקה. הברזים יהיו מטיפוס סניטארי, ללא מגע פה אדם, ויותקנו בתוך שקערוריות, כדי למנוע שבירת שיניים.",
+"3.15":"מתקני משק, מחסנים וכו' שיש בהם סיכונים בטיחותיים כגון חומרי הדברה, חומרי צביעה, חומרי ניקוי, חומרים דליקים (בשום מקרה לא ניתן לאחסן דלקים בתוך מחסנים סגורים), כלי עבודה מונעי כוח וכד', יצוידו בסידורי נעילה באמצעות מנעולים מתאימים. מבנים שאינם בשימוש יהיו נעולים ומגודרים ומצוידים בשלטים שכתוב עליהם \"הכניסה אסורה\".",
+"3.19":"הפרש גובה בין מפלסים העולה על 50 ס\"מ ועד 2.5 מ' מחייב התקנת מעקה יציב בגובה 1.05 מ' לפחות. כשהפרש מפלסים מעל 2.5 מ' גובה המעקה 1.2 מ' לפחות לא תהיה אפשרות טיפוס על סלעים. במקומות שקיימים מפלסים מסלעיים נדרש התקנת מעקה, גידור או כל פתרון הנדסי אחר.",
+"3.20":"מבנה המעקה יקשה על אפשרות טיפוס (כרכיבים אופקיים, בליטות, חריצים או כל חלק המאפשר טיפוס). סורגי המעקה יהיו אנכיים, והמרווח ביניהם לא יותר מ-10 ס\"מ ו-8 ס\"מ בגני ילדים ובמעונות, (רק לגדרות מתאריך הפצת רשימה זו) או פתרון אחר התואם את דרישות המנחה המקצועי.",
+"3.26":"הגדר תתנשא לגובה של 2 מ' לפחות מעל פני הקרקע משני צידי הגדר, הגובה יימדד מעל לנקודת מדרך רגל (ראה תקן 4273)",
+"3.27":"גדר סורגים יש לייצב בבסיס בטון. הסורגים יהיו אנכיים, במרווחים של לא יותר מ-10 ס\"מ בבתי ספר ו-8 ס\"מ בגני ילדים, (רק לגדרות שיבנו החל מתאריך הפצת הרשימה) בין מוטות סמוכים ובחוזק הדרוש למניעת כיפופם.",
+"3.28":"גדר רשת תהיה מתיל מגולוון או מצופה חומר פלסטי. רוחב משבצות הרשת יהיה 5 ס\"מ לכל היותר, כדי למנוע אפשרות טיפוס. הקצה התחתון של הרשת ישוקע בקרקע, ויחובר אל בסיס בטון או בפרופיל אופקי סמוך לקרקע. הקצה העליון לא יהיה חופשי, כי-אם יחוזק בפרופיל ברזל אופקי. לא תהיה רשת מפותלת או קלועה כגדר.",
+"3.31":"גדר חיה אינה יכולה בשום מקרה לבוא במקום סוגי הגדרות המפורטים לעיל, אלא כתוספת נוי בחצר בית-הספר. שיחי הגדר החיה יהיו בלתי-דוקרניים ובעלי ענפים גמישים על מנת למנוע דקירה.",
+"3.32":"מוסד חינוך המיועד ל-1000 איש לכל היותר יותקנו שני שערים ברוחב של 2.2 מ' כל אחד להולכי רגל, וכן שער ברוחב 4.2 מ' לרכב חירום. במוסד חינוך המיועד לקהל העולה על 1000 איש יש להוסיף כנגד כל 1000 איש נוספים שער אחד ברוחב 1.1 מ' ושער אחד ברוחב 2.2 מ' להולכי רגל. מעל 3001 איש יש להוסיף שער נוסף לכלי רכב.",
+"3.40":"שטח החנייה לרכב מנועי לצורכי מוסד החינוך יהיה מחוץ לחצר המוסד. הגישה בכלי-רכב אל שטח החנייה תהיה ישירה מבחוץ, היא לא תעבור בתחום מגרש מוסד החינוך ולא תחצה צירי תנועה של תלמידים.",
+"3.42":"במקומות שבהם התלמידים מרבים להשתמש באופניים, יוקצה שטח בתחום חצר מוסד החינוך לסככת חנייה לאופניים. הגישה באופניים אל הסככה תהיה ישירה מבחוץ, ולא תחצה צירי תנועה של התלמידים, החניה תהיה על הקרקע בלבד.",
+"3.51":"ארגז חול- פינות מעוגלות ומסגרת שלמה וללא נזקים. ארגז חול מאבן, בטון וחומר קשיח אחר, יהיה עם חיפוי מונע החלקה ובלתי קשיח. שולי ארגז החול יהיו בגובה של 20 ס\"מ מפני הקרקע לכל היותר, בעלי פינות מעוגלות ומחומר גמיש ורך. בחצר המוסד יהיו שטחים מוצללים לנוחיות הילדים. הצללה מינימלית תהיה 25% משטח החצר וכוללת את ארגז החול. (כאשר ההצללה מעל ארגז החול אינה מספקת) (רק לארגזים שיבנו החל מתאריך הפצת רשימה זו). מסביב לארגז החול יהיו משטחים שמונעים החלקה ברוחב מינימלי של חצי מטר.",
+"3.55":"ישמרו שולים נקיים ברוחב מינימאלי של: כדורגל, קט רגל וכדור עף - 3 מטר. כדורסל - 2 מטר. כדור יד - 2 מטר לרוחב האולם, 1 מטר לאורך האולם. עצמים בולטים, ברזיות, הידראנטים, עמודי תאורה, לוחות חשמל וכיו\"ב - יורחקו משולי מגרשי הספורט.",
+"4.14":"דלתות יפתחו כלפי חוץ למעט במקרה של: דלת של חדר המיועד לשמש עד 10 איש. הדלת הראשית של חדר השירותים של התלמידים. הדלתות המצויות בתוך חדר השירותים של התלמידים והמובילות אל תאי השירותים עצמם, ובתנאי שאורכו של כל תא הוא 1.6 מ' לפחות או שהוא בנוי באופן שאפשר לטפס ולחדור לתוכו מבחוץ. גובה הדלת בכניסה לתא השירותים לא יעלה על 2.1 מ'.",
+"5.1":"עד גובה של 2 מ' מהרצפה או מהקרקע - לא יבלטו מהקירות כל עצמים שהם, אלא אם כן הם יותקנו בתוך גומחות מיוחדות. כל חומרי הבנייה והגימור בתוך הבניין ומחוצה לו, יהיו חלקים, ישרים וחופשיים מכל בליטה וחספוס. הטיח על קירות חוץ בתחום הגובה הזה יהיה חלק או לחוץ. מתקנים של מעבים (הזרועות) יהיו שלמים וללא חלודה.",
+"5.13":"חלונות החוץ של חדרי הלימוד ואולמי ההתקהלות ייקבעו באופן שגובה הסף שלהם מהרצפה יהיה 1.5 מ' לפחות. במידה וגובה סף חלון יפחת מ-1.5 מ' והותקנו התקנים להגבהת הסף או הגבלת פתיחת החלון, המרווח הנוצר לא יעלה על 10 ס\"מ. רוחב אדן החלון כלפי פנים לא יעלה על 4 ס\"מ למניעת ישיבה. חלונות יזוגגו בחומר שאינו מתנפץ.",
+"5.17":"החלונות בקומת הקרקע ובחדרים בהם יש צורך בסורגים, למניעת פריצה דרכם, בכל כיתה או אולם יהיה לפחות פתח מילוט אחד באחד הסורגים העונים על הדרישות האלה: פתח המילוט בסורג יפתח כלפי חוץ ויהיה במידות מינימום של 0.80 מ' (רוחב) ו-1.00 מ' (גובה). צבע הסורג המשמש כפתח מילוט יהיה מסוג זוהר, פולט אור משני הצדדים. מעל החלון יותקן שלט זוהר ועליו כתוב: \"חלון חילוץ\". מפתח המנעול שעל הסורג ימצא בתוך קופסת ניפוץ צבועה באדום. שתיקבע במרחק לא גדול מהמנעול שעל הסורג. קופסת הניפוץ תכיל פטישון להוצאה מהירה של המפתח בשעת חירום. מפתחות נוספים מאותו הסוג (מאסטר) יהיו בארון המפתחות של מוסד החינוך ובידי המורה וכל אדם אחראי לחדר.",
+"5.18":"בסורגים המותקנים במבנה, לא תהיה אפשרות טיפוס. מרווח בין השלבים לא יעלה על 10 ס\"מ. ו-8 ס\"מ בגני ילדים. (רק בגדרות שיבנו החל מתאריך הפצת רשימה זו)",
+"5.21":"כל הדלתות יספקו הגנה מפני פגיעה באצבעות. הדלתות יעמדו בדרישות ת\"י 6185. ההגנה תכלול את שלושת המרכיבים האלה: מגן אצבעות גמיש שיכסה את הרווח שבין המזוזה לבין אגף הדלת בשני צדי הצירים, כאשר הדלת צמודה לקיר במצב פתוח, וזווית הפתיחה אינה עולה על 100°, אפשר לוותר על מגן אצבעות בצד החיצוני של הצירים. רכיב להאטת האגף שיכלול את אחד המנגנונים האלה: מחזיר שמן הידראולי לדלת, גלגל להאטת תנועת אגף הדלת בזמן תנועתה או בולם במשקוף המאט את תנועת האגף לקראת סוף סגירתה. תפס (מעצור דלת) התופס את אגף הדלת בסוף תנועת הפתיחה שלו ומצמיד אותה לקיר (רצוי שהתפס לא ימוקם על הרצפה). במקלט ובמרחב מוגן יש להתקין מגן אצבעות ואלמנט קיבוע שיותאם לדלת (אין מנגנון האטה). בדלתות קלות של שירותים נדרשת הגנה מתאימה.",
+"5.35":"המעקים ומסעדי-היד ייבנו באופן שלא יהיה אפשר להחליק או לטפס עליהם, אך גם באופן שלא יפצעו את מי שינסה להחליק. רוחב מעקה לא יעלה על 5 ס\"מ ובכל מקרה לא יאפשר ישיבה, טיפוס וגלישה. מסעדי יד יותקנו משני צידי מהלך המדרגות. המרווח לקיר יהיה גדול מ 4 ס\"מ.",
+"5.37":"גובהם המזערי של מסעדי היד המותקנים על הקיר או לצד המעקה יהיה 90 ס\"מ, ללא הבחנה בין גן, בית ספר יסודי לבית ספר על-יסודי. (גובה זה יימדד מקצה \"אף\" המדרגה).",
+"7.6":"תמונות, קישוטים, ארונות וכד' יחוברו אל הקיר בדרך שתמנע סכנת נפילתם. קישוטים כלשהם לא יחוברו אל תקרות תלויות, נורות החשמל ואל חוטי הנורות. לצורך זה מומלץ להתקין ווים בתקרה.",
+"7.12":"כל חומרי הניקוי והחיטוי יוחזקו בארון נפרד ונעול. אם אין ארון מיוחד לכך במוסד, יש לדאוג שחומרי הניקוי והחיטוי יימצאו מעבר להישג ידם של הילדים ובנפרד ממזון, וכן שיהיו מאוחסנים באופן שאין חשש של נפילה או שפיכה.",
+"9.1":"לוחות חשמל לא יהיו עשויים מחומרים דליקים, הארונות יהיו סגורים. לארונות וללוחות יהיו סידורי נעילה. לא יהיו חלקים חשופים בלוחות. לא יהיו ארונות חשמל (ראשי/קומתי ואגפי) בתוך הכיתות, מעבדות, משרדים וחדרי ספח מאוכלסים.",
+"10.2":"מכלי הגז יותקנו במקום פתוח ומאוורר על גבי משטח בטון ישר המוגבה כ-10 ס\"מ מפני הקרקע, מגודר ברשת יציבה בגובה 1.8 מטר לפחות, ומקורה בגגון, עם פשפש לנעילה במנעול תלייה. המפתחות יהיו במזכירות מוסד החינוך או בידי אב הבית.",
+"11.1":"ישמרו שולים נקיים ברוחב מינימאלי של: כדורגל, קט רגל וכדור עף - 3 מטר. כדורסל - 2 מטר. כדור יד - 2 מ' לרוחב האולם, 1 מ' לאורך האולם. עצמים בולטים, ברזיות, הידראנטים, לוחות חשמל וכיו\"ב - יורחקו משולי מגרשי הספורט.",
+"11.2":"באולם הספורט תותקנה שתי דלתות, לפחות. הרוחב המזערי הפנוי של כל דלת יהיה 1.10 מ'. הדלתות תיקבענה בקירות הנגדיים של האולם, כשהן רחוקות זו מזו ככל האפשר ופתחיהן כלפי חוץ, בכיוון המילוט.",
+"11.10":"כל חלקי העץ במתקני ההתעמלות יהיו חלקים ונקיים מכל בליטה, מצופים לכה שקופה, בהירה וקשה במיוחד ובעלי קצוות מעוגלים. כל חלקי המתכת, לרבות הברגים, יהיו חלקים ושקועים במבנה העץ ועשויים ממתכת בלתי מחלידה או מגולוונת."
+};
+const reqOf=it=>FULL[it[0]]||it[2];
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const txt=x=>x.replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
 const RPR='<w:rPr><w:rFonts w:ascii="David" w:cs="David" w:eastAsia="David" w:hAnsi="David"/><w:rtl w:val="1"/></w:rPr>';
@@ -567,7 +602,7 @@ async function build(buf,intake,findings,JSZ){
         c+=para(pic(rid,id,Math.round(IMG_H*p.w/p.h),IMG_H),'center',[160,40]);
         if(p.text) c+=para(run(p.text),'center',[0,160]);
       }
-      return `<w:tr>${f.photos.length<=4?'<w:trPr><w:cantSplit w:val="1"/></w:trPr>':''}`+cell(W[0],para(run(String(num))))+cell(W[1],para(run(f.item[1])))+cell(W[2],para(run(f.item[0])))+cell(W[3],para(run(f.item[2])))+cell(W[4],c)+'</w:tr>';
+      return `<w:tr>${f.photos.length<=4?'<w:trPr><w:cantSplit w:val="1"/></w:trPr>':''}`+cell(W[0],para(run(String(num))))+cell(W[1],para(run(f.item[1])))+cell(W[2],para(run(f.item[0])))+cell(W[3],para(run(reqOf(f.item))))+cell(W[4],c)+'</w:tr>';
     });
     const head=t.slice(0,t.indexOf(rows[0])), tail=t.slice(t.lastIndexOf('</w:tr>')+7);
     d=d.replace(t,head+rows[0]+rows[1]+kept.join('')+pad.join('')+nr.join('')+tail);
@@ -596,15 +631,15 @@ const T=[['name','שם מוסד',0],['symbol','סמל מוסד',0],['city','יש
 const S=[['safetyFile','תיק בטיחות',1],['firstAid','תיק עזרה ראשונה',1]];
 const A=[['electric','חשמל'],['fire','כיבוי אש']];
 const ALL=[...T,...S];
-let h='<div style="grid-column:1/3"><label>תאריך ביצוע הביקורת</label><input type="date" id="f_date"></div>';
-h+=ALL.map(([k,l,x])=>{const inp=S.some(s=>s[0]===k)?`<select id="f_${k}"><option></option><option>קיים</option><option>חסר</option></select>`:`<input id="f_${k}">`;return `<div><label>${l}${x?` <span style="white-space:nowrap"><input type="checkbox" id="c_${k}"> בדוח</span>`:''}</label>${inp}</div>`}).join('');
-h+=A.map(([k,l])=>`<div><label>אישור ${l}</label><select id="f_${k}"><option value=""></option><option value="need">נדרש (אני מבצע)</option><option value="no">לא נדרש (לא אני)</option></select></div>`).join('');
+let h='<div style="grid-column:1/3"><label for="f_date">תאריך ביצוע הביקורת</label><input type="date" id="f_date"></div>';
+h+=ALL.map(([k,l,x])=>{const inp=S.some(s=>s[0]===k)?`<select id="f_${k}"><option></option><option>קיים</option><option>חסר</option></select>`:`<input id="f_${k}">`;return `<div><div class="lh"><label for="f_${k}">${l}</label>${x?`<label class="ck"><input type="checkbox" id="c_${k}" aria-label="${l}: בדוח"> בדוח</label>`:''}</div>${inp}</div>`}).join('');
+h+=A.map(([k,l])=>`<div><label for="f_${k}">אישור ${l}</label><select id="f_${k}"><option value=""></option><option value="need">נדרש (אני מבצע)</option><option value="no">לא נדרש (לא אני)</option></select></div>`).join('');
 $('#fm').innerHTML=h;
 const vals=()=>{const o={date:$('#f_date').value||iso()};ALL.forEach(([k,l,x])=>{o[k]=$('#f_'+k).value.trim();if(x)o['c_'+k]=$('#c_'+k).checked});A.forEach(([k])=>o[k]=$('#f_'+k).value);return o};
 function setVals(o){o=o||{};$('#f_date').value=o.date||iso();ALL.forEach(([k,l,x])=>{$('#f_'+k).value=o[k]||'';if(x)$('#c_'+k).checked=o['c_'+k]!==undefined?!!o['c_'+k]:(k==='students'||k==='classes')});A.forEach(([k])=>$('#f_'+k).value=o[k]||'')}
 const intake=()=>{const o=vals();o.extra=ALL.filter(([k,l,x])=>x&&o['c_'+k]&&o[k]).map(([k,l])=>l+': '+o[k]);o.date=fmt(o.date,'/');o.inspector=[insp.name,insp.id].filter(Boolean).join('  ');return o};
 /* ---------- tabs ---------- */
-function tab(t){['reports','info','shoot','finish'].forEach(x=>{$('#v_'+x).hidden=x!==t});document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));if(t==='finish')renderFinish();window.scrollTo(0,0)}
+/* שדה כיתוב שגדל עם הטקסט. ירידת שורה הופכת לרווח, כי הכיתוב נכנס לדוח כשורה אחת */ const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};const growAll=()=>document.querySelectorAll('textarea').forEach(t=>{if(t.offsetParent)grow(t)});window.addEventListener('resize',growAll);function area(v){const t=el('textarea');t.rows=1;t.value=v;t.enterKeyHint='done';t.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();t.blur()}});t.addEventListener('input',()=>{if(/[\r\n]/.test(t.value))t.value=t.value.replace(/\s*[\r\n]+\s*/g,' ');grow(t)});return t} function tab(t){['reports','info','shoot','finish'].forEach(x=>{$('#v_'+x).hidden=x!==t});document.querySelectorAll('.tabs button').forEach(b=>{const on=b.dataset.t===t;b.classList.toggle('on',on);b.setAttribute('aria-current',on?'page':'false')});if(t==='finish')renderFinish();growAll();window.scrollTo(0,0)}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{if(!cur&&b.dataset.t!=='reports'){tab('reports');$('#nm').textContent='קודם פתח או צור דוח.';return}tab(b.dataset.t)});
 /* ---------- save ---------- */
 function banner(){$('#bn').textContent=cur?`דוח ${cur.num} · ${cur.vals.name||'ללא שם'} · ${fmt(cur.vals.date,'/')}`:'ElectroSafe · אין דוח פתוח'}
@@ -624,7 +659,7 @@ async function shrink(f){let b;try{b=await createImageBitmap(f,{imageOrientation
 async function addPhotos(files){if(!cur){tab('reports');$('#nm').textContent='קודם צור דוח חדש.';return}let last=null;for(const f of files){const s={id:Math.random().toString(36).slice(2),photo:await shrink(f),cap:'',loc:(cur.loc||'').trim(),pri:1};cur.shots.push(s);last=s.id}drawS(last);save()}
 $('#cam').onchange=async e=>{await addPhotos([...e.target.files]);e.target.value=''};
 $('#gal').onchange=async e=>{await addPhotos([...e.target.files]);e.target.value=''};
-function drawS(focus){if(document.activeElement!==$('#loc'))$('#loc').value=cur&&cur.loc||'';const l=$('#sl');l.innerHTML='';const sh=cur?cur.shots:[];$('#cnt').textContent=sh.length;[...sh].reverse().forEach(s=>{const d=el('div','shot'),im=el('img');im.src=url(s);const i=el('input');i.value=s.cap;i.placeholder=s.loc?'מה הממצא? (המיקום יתווסף)':'מה ואיפה: ארון כיתה ז קומה ב\'';i.oninput=()=>{s.cap=i.value;save()};const x=el('button','s x','×');x.onclick=()=>{cur.shots=cur.shots.filter(q=>q.id!==s.id);drawS();save()};const mb=el('button','s x mic','🎤');mic(mb,i);d.append(im,i,mb,x);l.appendChild(d);if(s.id===focus)setTimeout(()=>i.focus(),80)})}
+function drawS(focus){if(document.activeElement!==$('#loc'))$('#loc').value=cur&&cur.loc||'';const l=$('#sl');l.innerHTML='';const sh=cur?cur.shots:[];$('#cnt').textContent=sh.length;[...sh].reverse().forEach(s=>{const n=sh.indexOf(s)+1,d=el('div','shot'),im=el('img');im.src=url(s);im.alt='תמונה '+n;const i=area(s.cap);i.setAttribute('aria-label','כיתוב לתמונה '+n);i.placeholder=s.loc?'מה הממצא? (המיקום יתווסף)':'מה ואיפה: ארון כיתה ז קומה ב\'';i.oninput=()=>{s.cap=i.value;save()};const x=el('button','s x','מחק');x.setAttribute('aria-label','מחק תמונה '+n);let c=0;x.onclick=()=>{if(!c){c=Date.now();x.textContent='בטוח?';x.classList.add('sure');x.setAttribute('aria-label','בטוח? מחק תמונה '+n);vmsg('לחץ שוב כדי למחוק את תמונה '+n,3000);setTimeout(()=>{c=0;x.textContent='מחק';x.classList.remove('sure');x.setAttribute('aria-label','מחק תמונה '+n)},3000);return}if(Date.now()-c<400)return;cur.shots=cur.shots.filter(q=>q.id!==s.id);drawS();save();vmsg('תמונה '+n+' נמחקה',2500)};const mb=el('button','s mic','🎤');mb.setAttribute('aria-label','הקלדה בקול לתמונה '+n);mic(mb,i);const a=el('div'),b=el('div');a.append(im,el('span','m','תמונה '+n),x);b.append(i,mb);d.append(a,b);l.appendChild(d);if(s.id===focus)setTimeout(()=>i.focus(),80)});growAll()}
 /* ---------- section suggestion (offline) ---------- */
 const AL={'שקע':'בתי התקע','תקע':'בתי התקע','מפסק':'מפסקים','חשמל':'חשמל','כבל':'כבלי','פחת':'פחת','מעקה':'מעקים','מעקים':'מעקים','מדרגה':'מדרגות','מדרגות':'מדרגות','דלת':'דלתות','חלון':'חלונות','סורג':'סורגים','סורגים':'סורגים','גדר':'גדר','שער':'שערים','ארון':'ארונות','ספרייה':'ספריות','כונן':'כוניות','מזגן':'מזגנים','מטף':'מטפי','כיבוי':'כיבוי','ריצוף':'ריצוף','רצפה':'רצפות','נדנדה':'מתקני משחקים','מגלשה':'מתקני משחקים','מתקן':'מתקני','חלודה':'חלודה','חלוד':'חלודה','סדק':'סדקים','סדקים':'סדקים','מקלט':'מקלט','מראה':'מראות','זכוכית':'מתנפץ','אשפה':'אשפה','עץ':'עצים','עצים':'עצים','ענף':'ענפים','מילוט':'מילוט','יציאה':'יציאה','ברזייה':'ברזיות','לוח':'לוחות','מנורה':'גופי תאורה','תאורה':'תאורה','קולר':'מצנני מים','כדורסל':'כדורסל','כדורגל':'כדורגל','אולם':'אולמות','שירותים':'שירותים','ניקוז':'ניקוז','שלולית':'שלוליות','חול':'חול','מדרכה':'מדרכה','כביש':'כביש','תיל':'תיל','אסבסט':'אזבסט','יביל':'יבילים','קראוון':'יבילים','מסדרון':'מסדרון','גג':'גגות','גגון':'גגון','אצבעות':'אצבעות','ידית':'ידיות','מנעול':'מנעול'};
 const TXT=DB.map(x=>x[1]+' '+x[2]);const ORIG=new Set(["2.4", "3.1", "3.4", "3.5", "3.13", "3.14", "3.19", "3.22", "3.43", "3.44", "3.45", "3.47", "3.48", "3.52", "3.58", "3.59", "4.1", "4.4", "4.9", "4.11", "4.18", "4.19", "5.1", "5.5", "5.6", "5.7", "5.9", "5.10", "5.11", "5.12", "5.13", "5.20", "5.21", "5.22", "5.28", "5.32", "5.35", "5.36", "6.8", "6.9", "7.6", "7.12", "7.13", "9.1", "9.4", "9.5", "9.8", "9.9", "11.13", "2.1", "2.2", "2.3", "3.2", "3.6", "3.7", "3.8", "3.9", "3.10", "3.11", "3.12", "3.15", "3.16", "3.18", "3.20", "3.21", "3.23", "3.24", "3.25", "3.26", "3.27", "3.28", "3.29", "3.30", "3.31", "3.32", "3.33", "3.34", "3.35", "3.37", "3.38", "3.39", "3.40", "3.41", "3.42", "3.46", "3.49", "3.50", "3.51", "3.53", "3.54", "3.55", "3.56", "3.57", "4.2", "4.3", "4.6", "4.7", "4.8", "4.10", "4.12", "4.13", "4.14", "4.15", "4.16", "4.17", "4.20", "5.3", "5.8", "5.14", "5.15", "5.16", "5.17", "5.18", "5.19", "5.23", "5.24", "5.25", "5.27", "5.29", "5.30", "5.31", "5.33", "5.34", "5.37", "5.38", "5.39", "6.1", "6.2", "6.3", "6.4", "6.5", "6.7", "7.1", "7.2", "7.3", "7.5", "7.8", "7.14", "8.1", "8.2", "8.3", "8.4", "8.5", "8.6", "9.2", "9.3", "9.6", "9.7", "9.10", "9.11", "9.17", "9.18", "10.1", "10.2", "11.1", "11.2", "11.3", "11.4", "11.8", "11.10", "11.11", "11.12"]);const TXT0=DB.filter(x=>ORIG.has(x[0])).map(x=>x[1]+' '+x[2]);
@@ -658,18 +693,18 @@ if(s.item[0]==='9.5'||s.item[0]==='9.4'){const w=capOf(s).split(/\s+/).map(nz).f
 return[hz,locOf(capOf(s),s.item),z[1]].filter(Boolean).join(', ')}
 /* ---------- finish ---------- */
 const lab=x=>x[0]+' '+x[1];
-function mk(s,k){const d=el('div','card');const im=el('img');im.src=url(s);d.appendChild(im);d.appendChild(el('div','',(k+1)+'. '+(capOf(s)||'(ללא כיתוב)')));
+function mk(s,k){const d=el('div','card');const im=el('img');im.src=url(s);im.alt='תמונה '+(k+1);d.appendChild(im);d.appendChild(el('div','',(k+1)+'. '+(capOf(s)||'(ללא כיתוב)')));
 const st=el('div','m',s.item?`סעיף ${s.item[0]} | ${s.item[1]}${s.auto?' (הצעה אוטומטית)':''}`:'ללא סעיף');d.appendChild(st);
-const re=()=>{if(!s.manual)s.text=compose(s);const n=mk(s,k);d.replaceWith(n);save();renderSummary()};
-const box=el('div');sugg(capOf(s)).forEach(i=>{const c=el('button','chip s'+(s.item&&s.item[0]===DB[i][0]?' on':''),lab(DB[i]));c.onclick=()=>{s.item=DB[i];s.auto=false;re()};box.appendChild(c)});
-const no=el('button','chip s'+(!s.item?' on':''),'ללא סעיף');no.onclick=()=>{s.item=null;s.auto=false;re()};box.appendChild(no);d.appendChild(box);
-const q=el('input');q.placeholder='חפש סעיף אחר (מילת מפתח)';q.style.marginTop='8px';const rs=el('div');q.oninput=()=>{rs.innerHTML='';const w=q.value.trim().split(/\s+/).filter(Boolean);if(!w.length)return;DB.map((x,i)=>i).filter(i=>w.every(a=>(DB[i][0]+' '+TXT[i]).includes(a))).slice(0,6).forEach(i=>{const b=el('button','s',DB[i][0]+' | '+DB[i][1]+' | '+DB[i][2].slice(0,50));b.onclick=()=>{s.item=DB[i];s.auto=false;re()};rs.appendChild(b)})};d.append(q,rs);
-const r=el('div','row');const p=el('select');[[1,'קדימות 1'],[0,'קדימות 0'],[2,'קדימות 2']].forEach(([v,t])=>{const o=el('option','',t);o.value=v;p.appendChild(o)});p.value=s.pri;p.onchange=()=>{s.pri=+p.value;save();renderSummary()};r.append(p);d.appendChild(r);
-const ln=el('div','m','הכיתוב מתחת לתמונה (אפשר לערוך):');ln.style.marginTop='8px';const tx=el('input');tx.value=s.text||'';tx.oninput=()=>{s.text=tx.value;s.manual=true;save()};tx.onchange=()=>{if(!tx.value.trim()){s.manual=false;s.text=compose(s);tx.value=s.text;save()}};d.append(ln,tx);return d}
-function renderFinish(){const b=$('#fin');b.innerHTML='';if(!cur||!cur.shots.length){b.textContent='אין תמונות בדוח.';$('#sm').textContent='';return}cur.shots.forEach(s=>{if(s.item===undefined){const t=sugg(capOf(s));if(t.length&&t.strong){s.item=DB[t[0]];s.auto=true}else s.item=null}});cur.shots.forEach(s=>{if(!s.manual)s.text=compose(s)});save();cur.shots.forEach((s,k)=>b.appendChild(mk(s,k)));renderSummary()}
+const re=()=>{if(!s.manual)s.text=compose(s);const n=mk(s,k);d.replaceWith(n);growAll();const o=n.querySelector('.chip.on');if(o)o.focus({preventScroll:true});save();renderSummary()};
+const box=el('div');sugg(capOf(s)).forEach(i=>{const c=el('button','chip s'+(s.item&&s.item[0]===DB[i][0]?' on':''),lab(DB[i]));c.setAttribute('aria-pressed',!!(s.item&&s.item[0]===DB[i][0]));c.onclick=()=>{s.item=DB[i];s.auto=false;re()};box.appendChild(c)});
+const no=el('button','chip s'+(!s.item?' on':''),'ללא סעיף');no.setAttribute('aria-pressed',!s.item);no.onclick=()=>{s.item=null;s.auto=false;re()};box.appendChild(no);d.appendChild(box);
+const q=el('input');q.placeholder='חפש סעיף אחר (מילת מפתח)';q.setAttribute('aria-label','חיפוש סעיף אחר לתמונה '+(k+1));q.style.marginTop='8px';const rs=el('div');q.oninput=()=>{rs.innerHTML='';const w=q.value.trim().split(/\s+/).filter(Boolean);if(!w.length)return;DB.map((x,i)=>i).filter(i=>w.every(a=>(DB[i][0]+' '+TXT[i]).includes(a))).slice(0,6).forEach(i=>{const b=el('button','s',DB[i][0]+' | '+DB[i][1]+' | '+DB[i][2].slice(0,50));b.onclick=()=>{s.item=DB[i];s.auto=false;re()};rs.appendChild(b)})};d.append(q,rs);
+const r=el('div','row');const p=el('select');p.setAttribute('aria-label','קדימות לתמונה '+(k+1));[[1,'קדימות 1'],[0,'קדימות 0'],[2,'קדימות 2']].forEach(([v,t])=>{const o=el('option','',t);o.value=v;p.appendChild(o)});p.value=s.pri;p.onchange=()=>{s.pri=+p.value;save();renderSummary()};r.append(p);d.appendChild(r);
+const ln=el('label','m','הכיתוב מתחת לתמונה (אפשר לערוך):');const tx=area(s.text||'');tx.id='t_'+s.id;ln.htmlFor=tx.id;tx.oninput=()=>{s.text=tx.value;s.manual=true;save()};tx.onchange=()=>{if(!tx.value.trim()){s.manual=false;s.text=compose(s);tx.value=s.text;grow(tx);save()}};d.append(ln,tx);return d}
+function renderFinish(){const b=$('#fin');b.innerHTML='';if(!cur||!cur.shots.length){b.textContent='אין תמונות בדוח.';$('#sm').textContent='';return}cur.shots.forEach(s=>{if(s.item===undefined){const t=sugg(capOf(s));if(t.length&&t.strong){s.item=DB[t[0]];s.auto=true}else s.item=null}});cur.shots.forEach(s=>{if(!s.manual)s.text=compose(s)});save();cur.shots.forEach((s,k)=>b.appendChild(mk(s,k)));growAll();renderSummary()}
 let goWarned=false;
 function gaps(){const sh=cur?cur.shots:[];return{n:sh.length,c:[0,1,2].map(q=>sh.filter(x=>x.pri===q).length),ns:sh.filter(x=>!x.item).length,nc:sh.filter(x=>!capOf(x)&&!(x.text||'').trim()).length}}
-function renderSummary(){goWarned=false;const m=$('#sm');m.textContent='';if(!cur||!cur.shots.length)return;const g=gaps();m.append(`סה"כ ${g.n} ממצאים · קדימות 0: ${g.c[0]} · קדימות 1: ${g.c[1]} · קדימות 2: ${g.c[2]}`);if(g.ns||g.nc){const w=el('div','',[g.ns?g.ns+' ללא סעיף':'',g.nc?g.nc+' ללא כיתוב':''].filter(Boolean).join(' · '));w.style.color='#c0392b';w.style.fontWeight='600';m.appendChild(w)}}
+function renderSummary(){goWarned=false;const m=$('#sm');m.textContent='';if(!cur||!cur.shots.length)return;const g=gaps();m.append(`סה"כ ${g.n} ממצאים · קדימות 0: ${g.c[0]} · קדימות 1: ${g.c[1]} · קדימות 2: ${g.c[2]}`);if(g.ns||g.nc){const w=el('div','',[g.ns?g.ns+' ללא סעיף':'',g.nc?g.nc+' ללא כיתוב':''].filter(Boolean).join(' · '));w.style.color='var(--warn)';w.style.fontWeight='600';m.appendChild(w)}}
 /* ---------- build ---------- */
 function groups(shots){const m=new Map();shots.forEach(s=>{const key=s.item?s.pri+'|'+s.item[0]:'x'+s.id;if(!m.has(key))m.set(key,{pri:s.pri,item:s.item||['','',''],ss:[]});m.get(key).ss.push(s)});return[...m.values()].map(g=>({pri:g.pri,item:g.item,photos:g.ss.map(s=>({bytes:s.photo.bytes,w:s.photo.w,h:s.photo.h,text:(s.manual?s.text:compose(s)||capOf(s)).trim()}))}))}
 const repRow=()=>{const v=cur.vals,g=gaps();const o={'תאריך':fmt(v.date,'/'),'מספר דוח':cur.num,'שם הבודק':[insp.name,insp.id].filter(Boolean).join(' '),'שם מוסד':v.name||'','סמל מוסד':v.symbol||'','ישוב':v.city||'','הבעלות':v.owner||'','כתובת':v.address||'','שנת הקמה':v.year||'','טלפון':v.phone||'','מנהל/ת':v.manager||'','מפקח/ת':v.supervisor||'','משתתפים מטעם המוסד':v.partInst||'','משתתפים מטעם הרשות':v.partAuth||'','מס תלמידות':v.students||'','מס כיתות':v.classes||'','אימייל':v.email||'','איש קשר':v.contact||'','תיק בטיחות':v.safetyFile||'','תיק עזרה ראשונה':v.firstAid||'','אישור חשמל':v.electric||'','אישור כיבוי':v.fire||'','ממצאים קדימות 1':g.c[0],'ממצאים קדימות 2':g.c[1],'ממצאים קדימות 3':g.c[2],'סה"כ ממצאים':g.n};return o};
@@ -837,7 +872,7 @@ setTimeout(()=>{try{sessionStorage.removeItem('esr')}catch(e){}},120000);
 })();
 
 /* ---------- אבחון ובדיקת עדכון ---------- */
-(function(){const APPV='2.4.0',$$=x=>document.getElementById(x);
+(function(){const APPV='2.4.1',$$=x=>document.getElementById(x);
 const wt=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('זמן קצוב')),ms))]);
 const ago=t=>{if(!t)return 'אין';const m=Math.round((Date.now()-t)/60000);return m<60?m+' דקות':m<1440?Math.round(m/60)+' שעות':Math.round(m/1440)+' ימים'};
 $$('dg').onclick=async()=>{const o=$$('do'),L=[],add=(k,v)=>L.push(k+': '+v);o.textContent='בודק...';$$('dc').hidden=true;
